@@ -18,6 +18,20 @@ DirectoryIndex index.html
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
+  # ---------------------------------------------------- maintenance switch
+  # Put a file called maintenance.on in this folder and every address answers
+  # with the notice instead of the site. Delete it and the site is back at
+  # once — nothing is rebuilt, nothing is deployed, nothing else changes.
+  #
+  # It answers 503 rather than redirecting, which is the one status that tells
+  # Google "come back later" rather than "this page has moved" or "this page
+  # is gone". A redirect here would cost the rankings the site has.
+  #
+  # The notice page itself is excluded, or the error document could not load.
+  RewriteCond %{DOCUMENT_ROOT}/maintenance.on -f
+  RewriteCond %{REQUEST_URI} !^/maintenance\.html$
+  RewriteRule ^ - [R=503,L]
+
   # The file behind every page is called index.html, and asking for it by
   # name reaches the same page at a second address. THE_REQUEST is what the
   # browser actually asked for, so this only answers a visitor who typed it —
@@ -39,6 +53,12 @@ DirectoryIndex index.html
 
 # Unknown addresses get the site's own 404 page rather than the host's.
 ErrorDocument 404 /404.html
+
+# What the maintenance switch above shows. Deliberately without a Retry-After
+# header: setting one only for 503 needs an expression this host may not
+# support, and a directive LiteSpeed rejects would take the whole site down.
+# Google treats a 503 as temporary without being told how long.
+ErrorDocument 503 /maintenance.html
 
 # Hashed build files never change under the same name, so browsers may keep
 # them for a year. HTML is always re-checked so updates show up immediately.
