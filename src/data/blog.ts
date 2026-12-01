@@ -816,3 +816,92 @@ export const posts: Post[] = [
 export const postsByDate = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 
 export const findPost = (slug: string) => posts.find((x) => x.slug === slug);
+
+/** words that say nothing about what a post is about */
+const DULL = new Set([
+  "the",
+  "and",
+  "for",
+  "with",
+  "from",
+  "that",
+  "what",
+  "when",
+  "where",
+  "which",
+  "this",
+  "arani",
+  "cafe",
+  "twin",
+  "twins",
+  "golden",
+  "food",
+  "order",
+  "orders",
+  "your",
+  "you",
+  "its",
+  "are",
+  "not",
+  "all",
+  "one",
+  "two",
+  "how",
+  "out",
+  "but",
+  "them",
+  "they",
+  "here",
+  "about",
+  "into",
+  "over",
+  "than",
+  "then",
+  "there",
+  "their",
+  "much",
+  "most",
+  "some",
+]);
+
+const topicWords = (p: Post) =>
+  new Set(
+    `${p.slug.replace(/-/g, " ")} ${p.title} ${p.description}`
+      .toLowerCase()
+      .split(/[^a-z]+/)
+      .filter((w) => w.length > 2 && !DULL.has(w)),
+  );
+
+/**
+ * The posts worth reading after this one.
+ *
+ * It used to be the two newest, which meant the same two on every page: the
+ * other fourteen had nothing pointing at them, and a page nothing links to is
+ * one Google has little reason to think matters. This scores every other post
+ * on the words it shares — the pizza piece leads to the momos and the burgers
+ * rather than to whatever happened to be published last — and falls back to
+ * the newest when a post shares nothing with anything.
+ */
+export function relatedPosts(slug: string, n = 3): Post[] {
+  const i = posts.findIndex((x) => x.slug === slug);
+  if (i < 0) return postsByDate.slice(0, n);
+  const mine = topicWords(posts[i]!);
+
+  // Scoring alone still left four posts with nothing pointing at them — the
+  // ones that share no words with anything. So one slot is given to the next
+  // post in the list, wrapping at the end. That single rule puts every post in
+  // one unbroken ring, and the other slots stay topical.
+  const ring = posts[(i + 1) % posts.length]!;
+
+  const byTopic = [...posts]
+    .filter((x) => x.slug !== slug && x.slug !== ring.slug)
+    .map((x) => {
+      let score = 0;
+      for (const w of topicWords(x)) if (mine.has(w)) score++;
+      return { post: x, score };
+    })
+    .sort((a, b) => b.score - a.score || b.post.date.localeCompare(a.post.date))
+    .map((x) => x.post);
+
+  return [...byTopic.slice(0, Math.max(0, n - 1)), ring];
+}

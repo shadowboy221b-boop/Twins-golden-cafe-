@@ -11,6 +11,9 @@ const NAV = [
   { to: "/menu", label: "Menu" },
   { to: "/combos", label: "Best Combos" },
   { to: "/about", label: "About Us" },
+  // Sixteen posts were reachable only through a single footer link, which is a
+  // slow way for a crawler to find them and a weak signal that they matter.
+  { to: "/blog", label: "Blog" },
   { to: "/contact", label: "Contact Us" },
 ] as const;
 

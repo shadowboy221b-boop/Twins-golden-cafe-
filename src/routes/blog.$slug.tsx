@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageHero, Section } from "@/components/page";
 import { CAFE } from "@/data/site";
-import { findPost, postsByDate, type Post } from "@/data/blog";
+import { findPost, relatedPosts, type Post } from "@/data/blog";
 import { breadcrumbSchema, ld, pageSchema, restaurantSchema, SITE_URL } from "@/data/seo";
 
 const PATH = "/blog";
@@ -79,7 +79,7 @@ const readable = (iso: string) =>
 
 function PostPage() {
   const post = Route.useLoaderData();
-  const others = postsByDate.filter((x) => x.slug !== post.slug).slice(0, 2);
+  const others = relatedPosts(post.slug, 3);
 
   // the heading is split so the accent line carries the end of the title
   const words = post.title.split(" ");
