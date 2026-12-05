@@ -822,8 +822,17 @@ export function CartDrawer() {
   useEffect(() => {
     setPayTest(new URLSearchParams(window.location.search).get("testpay") === "1");
   }, []);
+  // Every rupee the guest is shown, every rupee the UPI app is asked for, and
+  // every rupee the kitchen is told about comes from here. It has to be worked
+  // out before any of them, or one of them quietly uses a different number —
+  // which is exactly how the delivery charge went missing from the UPI amount.
+  const bill = billFor({
+    lines,
+    delivery: details.type === "delivery",
+    km: pin ? kmFromCafe(pin) : null,
+  });
   /** what the UPI app is actually asked for */
-  const upiAmount = payTest ? 1 : total;
+  const upiAmount = payTest ? 1 : bill.total;
   /** seconds left before the order goes on to WhatsApp by itself */
   const [countdown, setCountdown] = useState<number | null>(null);
   const [sent, setSent] = useState<{
@@ -1032,7 +1041,7 @@ ${mapLink(pin)}`
           quantity: l.qty,
         })),
       });
-      setSent({ url, orderNo: no, total, paid, shared });
+      setSent({ url, orderNo: no, total: bill.total, paid, shared });
       clear();
       setUtr("");
       clearShot();
@@ -1204,7 +1213,7 @@ ${mapLink(pin)}`
     }
     void sendToWhatsApp(
       orderNo,
-      `UPI — paid ${money(total)} to ${ORDERING.upiId.trim()}${
+      `UPI — paid ${money(bill.total)} to ${ORDERING.upiId.trim()}${
         ref ? `, UTR ${ref}` : ""
       } (please check before confirming)`,
       true,
@@ -1234,10 +1243,6 @@ ${mapLink(pin)}`
   };
 
   const delivery = details.type === "delivery";
-  // Every rupee the guest is shown, and every rupee the kitchen is told about,
-  // comes from here. Worked out on each render because it depends on what is
-  // in the cart, whether it is being delivered, and how far away they are.
-  const bill = billFor({ lines, delivery, km: pin ? kmFromCafe(pin) : null });
   const payNow = details.payment === "upi" && UPI_READY;
   const steps = payNow ? 3 : 2;
   const stepNo = { cart: 1, details: 2, verify: 2, pay: 3, done: steps }[step];
@@ -1786,7 +1791,7 @@ ${mapLink(pin)}`
 
                   {payTest && (
                     <p className="mx-auto mt-3 max-w-xs rounded-xl border-2 border-orange bg-orange/10 px-4 py-2.5 text-xs font-bold leading-relaxed text-orange-ink">
-                      TEST MODE — this asks for ₹1, not the {money(total)} order. Open the site
+                      TEST MODE — this asks for ₹1, not the {money(bill.total)} order. Open the site
                       without <span className="font-mono">?testpay=1</span> to take a real payment.
                     </p>
                   )}
