@@ -1,4 +1,5 @@
 import { CAFE } from "@/data/site";
+import { ORDERING } from "@/data/ordering";
 
 /**
  * The cafe's own writing.
@@ -73,7 +74,7 @@ export const posts: Post[] = [
         "The combos are the cheapest way to eat properly. A Snack Combo is ₹169 — a crispy chicken, a small popcorn chicken and a dip. The Wrap Combo and the Burger Combo sit near it. The two family combos are built for a table rather than a person, and the larger one is ₹899.",
       ),
       p(
-        `Ordering for a group is also the point at which delivery becomes free, though it does not take much of a group: anything over ₹${CAFE.freeDeliveryOver} goes out without a delivery charge, and so does anything at all inside ${CAFE.freeDeliveryKm} kilometres of the cafe.`,
+        `Ordering for a group is also where the delivery charge stops mattering: ₹${ORDERING.deliveryFee} on a ₹200 order is a lot, and on a ₹1,500 one nobody notices it.`,
       ),
 
       h2("If you are vegetarian"),
@@ -103,13 +104,13 @@ export const posts: Post[] = [
   },
 
   {
-    slug: "free-delivery-in-arani",
+    slug: "delivery-in-arani",
     title: "How food delivery works at Twin's Golden Cafe, Arani",
-    seoTitle: "Food delivery in Arani, free in 3 km",
+    seoTitle: "Food delivery in Arani, ₹99 anywhere",
     description:
-      "Where Twin's Golden Cafe delivers in and around Arani, when delivery is free, and what the cafe needs from you so the rider finds the door.",
+      "Where Twin's Golden Cafe delivers in and around Arani, what the ride costs, and what the cafe needs from you so the rider finds the door.",
     standfirst:
-      "Twenty kilometres, two ways to pay nothing for it, and the one thing that decides whether your food arrives warm.",
+      "Twenty kilometres, one flat charge, and the one thing that decides whether your food arrives warm.",
     date: "2026-11-05",
     minutes: 3,
     body: [
@@ -119,7 +120,7 @@ export const posts: Post[] = [
 
       h2("When it costs nothing"),
       p(
-        `Two ways, and either one is enough on its own. Inside ${CAFE.freeDeliveryKm} kilometres of the cafe, delivery is free whatever you order — one pizza, one dip, it does not matter. Beyond that, an order over ₹${CAFE.freeDeliveryOver} goes out free.`,
+        `One charge, the same for everybody: ₹${ORDERING.deliveryFee}, whether the ride is one kilometre or fifteen. It is not folded into the prices and it is not worked out afterwards on WhatsApp — the cart shows it before you pay, on its own line, with everything else.`,
       ),
       p(
         "The cart works it out while you are still ordering rather than at the end. If you are short of the five hundred it says by how much, and if you are close enough to the cafe it simply says so.",
@@ -216,7 +217,7 @@ export const posts: Post[] = [
         "What you see on the menu page is what is written on the board at the Old Bus Stand — the same numbers, kept in one place so they cannot drift apart. A Crispy Drumstick is ₹89 here because it is ₹89 there.",
       ),
       p(
-        `Packing is ₹10 a dish and it is shown as its own line rather than folded into anything. Delivery is free inside ${CAFE.freeDeliveryKm} kilometres and free on any order over ₹${CAFE.freeDeliveryOver}; outside that the counter tells you the charge on WhatsApp before anything is cooked.`,
+        `Packing is ₹10 a dish and delivery is ₹${ORDERING.deliveryFee}, both shown as their own lines rather than folded into anything. Nothing is worked out afterwards: the total in the cart is the total you pay.`,
       ),
 
       h2("Paying"),
@@ -371,7 +372,7 @@ export const posts: Post[] = [
         "A plate of momos is a reasonable snack on its own and a good third dish for two people who have already ordered something fried. If you are ordering for a table, they travel better steamed than fried — the crisp base is the first thing to go soft on the ride.",
       ),
       p(
-        `The counter is at ${CAFE.shortAddress}, open ${CAFE.hoursShort} every day, and delivery across ${CAFE.deliveryTown} is free inside ${CAFE.freeDeliveryKm} kilometres.`,
+        `The counter is at ${CAFE.shortAddress}, open ${CAFE.hoursShort} every day, and delivery across ${CAFE.deliveryTown} is ₹${ORDERING.deliveryFee}.`,
       ),
     ],
   },
@@ -414,7 +415,7 @@ export const posts: Post[] = [
 
       h2("Getting it there warm"),
       p(
-        `Everything fried is cooked after you order, so a large order takes longer than a small one — tell the counter the time you want it and they will work back from that rather than start when the message lands. Delivery is free on anything over ₹${CAFE.freeDeliveryOver}, which a party order passes without trying, and free anywhere inside ${CAFE.freeDeliveryKm} kilometres.`,
+        `Everything fried is cooked after you order, so a large order takes longer than a small one — tell the counter the time you want it and they will work back from that rather than start when the message lands. Delivery is ₹${ORDERING.deliveryFee} however far it goes, which on an order this size is the smallest number on the bill.`,
       ),
       quote(
         "If it is going further than the town, order the momos steamed and the chicken plain. Sauce and crisp both travel badly; everything else is fine.",
@@ -465,7 +466,7 @@ export const posts: Post[] = [
 
       h2("Taking it home"),
       p(
-        `Pizza is one of the better travellers — fifteen or twenty minutes does it no harm. Delivery across ${CAFE.deliveryTown} is free inside ${CAFE.freeDeliveryKm} kilometres or on anything over ₹${CAFE.freeDeliveryOver}, and the box is ₹10.`,
+        `Pizza is one of the better travellers — fifteen or twenty minutes does it no harm. Delivery across ${CAFE.deliveryTown} is ₹${ORDERING.deliveryFee}, and the box is ₹10.`,
       ),
       p(`${CAFE.shortAddress}, open ${CAFE.hoursShort} every day.`),
     ],
@@ -518,7 +519,7 @@ export const posts: Post[] = [
         `The counter is at ${CAFE.shortAddress}, open ${CAFE.hoursShort} every day of the week, including the days when half the town is not eating meat anyway. Nothing is cooked in advance, so a fried order takes the time it takes — which is the point of it.`,
       ),
       p(
-        `If you would rather not sit down, the whole vegetarian side delivers across ${CAFE.deliveryTown} and the villages around it — ${CAFE.deliveryPlaces.join(", ")} — free inside ${CAFE.freeDeliveryKm} kilometres or on anything over ₹${CAFE.freeDeliveryOver}. Order from the menu on this site and it reaches the cafe's WhatsApp, or ring ${CAFE.phone} and say it out loud.`,
+        `If you would rather not sit down, the whole vegetarian side delivers across ${CAFE.deliveryTown} and the villages around it — ${CAFE.deliveryPlaces.join(", ")} — for ₹${ORDERING.deliveryFee}. Order from the menu on this site and it reaches the cafe's WhatsApp, or ring ${CAFE.phone} and say it out loud.`,
       ),
 
       h2("If you want pure veg and nothing else"),
@@ -580,7 +581,7 @@ export const posts: Post[] = [
       ]),
 
       p(
-        `Our own corner of that is the Old Bus Stand, open ${CAFE.hoursShort} every day, with delivery across ${CAFE.deliveryTown} — free inside ${CAFE.freeDeliveryKm} kilometres or on any order over ₹${CAFE.freeDeliveryOver}.`,
+        `Our own corner of that is the Old Bus Stand, open ${CAFE.hoursShort} every day, with delivery across ${CAFE.deliveryTown} at ₹${ORDERING.deliveryFee}.`,
       ),
     ],
   },
@@ -628,7 +629,7 @@ export const posts: Post[] = [
         `This is not a biryani shop, and on the evening you want biryani, Arani has better answers than this one. What it has instead is 87 chicken dishes cooked to order, a counter that stays open until ${CAFE.closesLabel}, and somewhere to sit while it is made.`,
       ),
       p(
-        `${CAFE.shortAddress}. Order from the menu on this site and it reaches the kitchen on WhatsApp, or ring ${CAFE.phone}. Delivery across ${CAFE.deliveryTown} is free inside ${CAFE.freeDeliveryKm} kilometres or over ₹${CAFE.freeDeliveryOver}.`,
+        `${CAFE.shortAddress}. Order from the menu on this site and it reaches the kitchen on WhatsApp, or ring ${CAFE.phone}. Delivery across ${CAFE.deliveryTown} is ₹${ORDERING.deliveryFee}.`,
       ),
     ],
   },
@@ -677,7 +678,7 @@ export const posts: Post[] = [
 
       h2("Not going there at all"),
       p(
-        `Delivery covers ${CAFE.deliveryTown} and the villages around it — ${CAFE.deliveryPlaces.join(", ")} — free inside ${CAFE.freeDeliveryKm} kilometres or on anything over ₹${CAFE.freeDeliveryOver}. Order from the menu on this site and it reaches the cafe's WhatsApp, or ring ${CAFE.phone}.`,
+        `Delivery covers ${CAFE.deliveryTown} and the villages around it — ${CAFE.deliveryPlaces.join(", ")} — for ₹${ORDERING.deliveryFee}. Order from the menu on this site and it reaches the cafe's WhatsApp, or ring ${CAFE.phone}.`,
       ),
     ],
   },
@@ -718,7 +719,7 @@ export const posts: Post[] = [
 
       h2("Eating it somewhere else"),
       p(
-        `A bread omelette travels about as well as anything fried does, which is to say: order it when you are close. Delivery across ${CAFE.deliveryTown} is free inside ${CAFE.freeDeliveryKm} kilometres or on anything over ₹${CAFE.freeDeliveryOver} — but at ₹79 you are better off walking to ${CAFE.shortAddress} and eating it standing up.`,
+        `A bread omelette travels about as well as anything fried does, which is to say: order it when you are close. Delivery across ${CAFE.deliveryTown} is ₹${ORDERING.deliveryFee} — but at ₹79 you are better off walking to ${CAFE.shortAddress} and eating it standing up.`,
       ),
       p(`Or ring ${CAFE.phone} and it will be ready when you get there.`),
     ],
@@ -761,7 +762,7 @@ export const posts: Post[] = [
 
       h2("With it"),
       p(
-        `French fries, peri peri fries or cheesy fries, and something cold. Seventeen fresh juices start at ₹30. If the order comes to ₹${CAFE.freeDeliveryOver} the delivery is free, and anything inside ${CAFE.freeDeliveryKm} kilometres is free whatever it costs.`,
+        `French fries, peri peri fries or cheesy fries, and something cold. Seventeen fresh juices start at ₹30. Delivery is ₹${ORDERING.deliveryFee} wherever it goes.`,
       ),
       p(`${CAFE.shortAddress}, open ${CAFE.hoursShort} every day.`),
     ],
@@ -806,7 +807,7 @@ export const posts: Post[] = [
 
       h2("Where"),
       p(
-        `${CAFE.shortAddress}, open ${CAFE.hoursShort} every day. Juice is the one thing better had standing at the counter than delivered, but if you are ordering food anyway, add one — delivery is free inside ${CAFE.freeDeliveryKm} kilometres or over ₹${CAFE.freeDeliveryOver}.`,
+        `${CAFE.shortAddress}, open ${CAFE.hoursShort} every day. Juice is the one thing better had standing at the counter than delivered, but if you are ordering food anyway, add one — the ₹${ORDERING.deliveryFee} ride costs the same either way.`,
       ),
     ],
   },

@@ -211,7 +211,13 @@ function OrderTypeChoice({
           checked={delivery}
           onChange={() => onPick("delivery")}
           title="Delivery"
-          hint={`Free inside ${CAFE.freeDeliveryKm} km, or over ₹${CAFE.freeDeliveryOver}`}
+          // What it costs, said before the choice rather than after it. The
+          // free-ride wording only appears while there is a free ride to have.
+          hint={
+            CAFE.freeDeliveryKm > 0 || CAFE.freeDeliveryOver > 0
+              ? `Free inside ${CAFE.freeDeliveryKm} km, or over ${money(CAFE.freeDeliveryOver)}`
+              : `${money(ORDERING.deliveryFee)} across ${CAFE.deliveryTown}`
+          }
         />
       </div>
     </fieldset>
@@ -1250,7 +1256,12 @@ ${mapLink(pin)}`
           somebody has said they are collecting it themselves, a line about
           free delivery is just noise in their way. */}
       {offerLive() && <OfferStrip lines={lines} />}
-      {delivery && <FreeDeliveryStrip bill={bill} />}
+      {/* Only worth a strip while there is a free ride to count up to. With
+          no free delivery at all it would be a bar that never fills; the line
+          in the totals below says the charge plainly instead. */}
+      {delivery && (CAFE.freeDeliveryKm > 0 || CAFE.freeDeliveryOver > 0) && (
+        <FreeDeliveryStrip bill={bill} />
+      )}
 
       <div className="mb-2 space-y-1 text-xs text-ink/60">
         <p className="flex items-baseline justify-between">

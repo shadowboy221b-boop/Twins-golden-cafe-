@@ -67,11 +67,15 @@ export function billFor({
   // rounded to the rupee, because nobody hands over paise
   const discount = live ? Math.round((subtotal * OFFER.discountPercent) / 100) : 0;
 
-  // Either reason is enough on its own. The size is judged on the food at
-  // board prices: somebody who ordered enough has ordered enough, and the
-  // website's own discount should not then take the free ride away again.
-  const freeByDistance = delivery && km !== null && km <= CAFE.freeDeliveryKm;
-  const freeBySize = delivery && subtotal >= CAFE.freeDeliveryOver;
+  // Either reason is enough on its own, and a setting of 0 means that reason
+  // does not apply at all — without that guard "over ₹0" would make every
+  // delivery free the moment the cafe stopped offering free delivery. The size
+  // is judged on the food at board prices: somebody who ordered enough has
+  // ordered enough, and the website's own discount should not then take the
+  // free ride away again.
+  const freeByDistance =
+    delivery && CAFE.freeDeliveryKm > 0 && km !== null && km <= CAFE.freeDeliveryKm;
+  const freeBySize = delivery && CAFE.freeDeliveryOver > 0 && subtotal >= CAFE.freeDeliveryOver;
   const freeDelivery = !delivery || freeByDistance || freeBySize;
   const deliveryFee = delivery && !freeDelivery ? ORDERING.deliveryFee : 0;
 
@@ -92,7 +96,7 @@ export function billFor({
     freeDelivery,
     freeByDistance,
     freeBySize,
-    toFreeDelivery: Math.max(0, CAFE.freeDeliveryOver - subtotal),
+    toFreeDelivery: CAFE.freeDeliveryOver > 0 ? Math.max(0, CAFE.freeDeliveryOver - subtotal) : 0,
     freebies,
   };
 }

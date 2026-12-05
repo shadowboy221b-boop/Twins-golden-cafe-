@@ -75,7 +75,9 @@ export const OFFER = {
     `🎉 2 YEAR ANNIVERSARY — Website-la order பண்ணா FLAT ${DISCOUNT_PERCENT}% OFF!`,
     "🍔 BUY 1 GET 1 FREE — Sandwich • Momos • Pizza • Milkshake • Brownie • Burger",
     "⏳ Dec 5 – Dec 10 மட்டும்",
-    `🛵 ${CAFE.freeDeliveryKm} km-க்குள்ள FREE Delivery · ₹${CAFE.freeDeliveryOver} மேல FREE`,
+    // Nothing about the delivery charge up here. It is a cost, not a reason to
+    // keep reading, and the cart states it plainly before anybody pays.
+    `📍 ${CAFE.deliveryPlaces.join(" • ")} — வீட்டுக்கே Delivery`,
     "💳 UPI / Cash on Delivery",
   ],
 } as const;

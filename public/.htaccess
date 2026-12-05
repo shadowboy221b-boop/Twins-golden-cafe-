@@ -32,6 +32,13 @@ DirectoryIndex index.html
   RewriteCond %{REQUEST_URI} !^/maintenance\.html$
   RewriteRule ^ - [R=503,L]
 
+  # The delivery post was written when the first three kilometres were free
+  # and was named after it. The cafe charges for every ride now, so the piece
+  # is about what delivery costs rather than about it being free — but Google
+  # has the old address and people have it in their history, so it is moved
+  # rather than dropped.
+  RewriteRule ^blog/free-delivery-in-arani/?$ /blog/delivery-in-arani [L,R=301]
+
   # The file behind every page is called index.html, and asking for it by
   # name reaches the same page at a second address. THE_REQUEST is what the
   # browser actually asked for, so this only answers a visitor who typed it —

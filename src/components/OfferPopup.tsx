@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 
 import { OFFER, offerEndLabel, offerLive, offerStartLabel } from "@/data/offer";
 import { CAFE } from "@/data/site";
+import { ORDERING } from "@/data/ordering";
 import { trackCustom } from "@/lib/pixel";
 
 const SEEN_KEY = "tgc-offer-popup-v1";
@@ -139,7 +140,7 @@ export function OfferPopup() {
                     {starts && ends ? `${starts} – ${ends} only` : "This week only"}
                   </p>
                   <p className="mt-1 text-[0.7rem] text-offer-fg/60">
-                    Free delivery inside {CAFE.freeDeliveryKm} km · UPI or cash
+                    Delivery ₹{ORDERING.deliveryFee} across {CAFE.deliveryTown} · UPI or cash
                   </p>
 
                   <Link

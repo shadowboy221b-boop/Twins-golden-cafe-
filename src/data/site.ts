@@ -37,12 +37,16 @@ export const CAFE = {
   deliveryTown: "Arani",
   deliveryRadiusKm: 20,
   /**
-   * When the delivery costs the guest nothing: close enough that the ride is
-   * short, or large enough that the order pays for it. Either one is enough
-   * — they are not both required.
+   * When a delivery costs the guest nothing — close enough that the ride is
+   * short, or large enough that the order pays for it.
+   *
+   * Both are 0, which means neither: every delivery is charged at
+   * `ORDERING.deliveryFee`. Put a figure back in either one and the cart, the
+   * offer band and every page that mentions delivery start saying so again,
+   * because they all read these rather than repeating a number of their own.
    */
-  freeDeliveryKm: 3,
-  freeDeliveryOver: 199,
+  freeDeliveryKm: 0,
+  freeDeliveryOver: 0,
   /**
    * Places inside that radius, named because an address here is usually given
    * as one of them. Distances checked against the map — everything listed is
