@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Back shortly — Twin's Golden Cafe, Arani</title>
+<meta name="description" content="Twin's Golden Cafe is briefly offline for maintenance. The counter is open as usual — call or message to order.">
+<style>
+  /* Everything is inline on purpose: this page has to answer even when the
+     rest of the site is not being served, so it asks for no other file. */
+  :root {
+    --ink: #13100D;
+    --paper: #FAF7F3;
+    --orange: #F46500;
+    --orange-bright: #FE8300;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    line-height: 1.55;
+    /* flex rather than grid: a centred grid column is sized to the child's
+       max-content, so the card ran wider than a narrow phone */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(55% 40% at 80% 8%, rgba(244,101,0,.26), transparent 70%),
+      radial-gradient(50% 40% at 4% 96%, rgba(246,192,62,.10), transparent 70%);
+    pointer-events: none;
+  }
+  main { position: relative; width: 100%; min-width: 0; max-width: 30rem; text-align: center; }
+
+  .mark {
+    font-size: .6rem; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--orange-bright); font-weight: 800;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 8vw, 2.7rem);
+    line-height: 1.08; margin: 1.1rem 0 0; font-weight: 800; letter-spacing: -.02em;
+  }
+  h1 b { color: var(--orange-bright); display: block; font-weight: 800; }
+  .rule { height: 3px; width: 3.4rem; background: var(--orange); margin: 1.5rem auto 1.2rem; }
+  p.lede { color: #CFC8BA; margin: 0 0 1.6rem; font-size: 1rem; }
+
+  .actions { display: grid; gap: .7rem; }
+  a.btn {
+    display: block; padding: 1rem 1.2rem; border-radius: 999px;
+    text-decoration: none; font-weight: 800; font-size: .72rem;
+    letter-spacing: .18em; text-transform: uppercase;
+    transition: transform .25s ease;
+  }
+  a.btn:hover { transform: translateY(-2px); }
+  a.call { background: var(--orange); color: var(--ink); }
+  a.chat { border: 1px solid rgba(250,247,243,.28); color: var(--paper); }
+
+  .facts {
+    margin-top: 1.8rem; padding-top: 1.4rem;
+    border-top: 1px solid rgba(250,247,243,.14);
+    font-size: .86rem; color: #A8A096;
+  }
+  .facts b { color: var(--paper); font-weight: 700; }
+  .facts p { margin: .35rem 0; }
+</style>
+</head>
+<body>
+  <main>
+    <div class="mark">Twin's Golden Cafe · Arani</div>
+
+    <h1>Back in a<b>few minutes</b></h1>
+    <div class="rule"></div>
+    <p class="lede">
+      The website is having a quick update. <b style="color:#FAF7F3">The kitchen is open as
+      usual</b> — call or message and we will take your order the same way.
+    </p>
+
+    <div class="actions">
+      <a class="btn call" href="tel:+917871787143">Call +91 78717 87143</a>
+      <a class="btn chat" href="https://wa.me/917871787143">Order on WhatsApp</a>
+    </div>
+
+    <div class="facts">
+      <p><b>Old Bus Stand, Arani</b></p>
+      <p>Open every day · 9 AM – 10:30 PM</p>
+      <p>Delivery across Arani — ₹99</p>
+    </div>
+  </main>
+</body>
+</html>
