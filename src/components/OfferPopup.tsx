@@ -3,7 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "motion/react";
 import { Link } from "@tanstack/react-router";
 
-import { OFFER, offerEndLabel, offerLive, soleGift } from "@/data/offer";
+import { OFFER, offerEndLabel, offerLive, offerStartLabel } from "@/data/offer";
 import { CAFE } from "@/data/site";
 import { trackCustom } from "@/lib/pixel";
 
@@ -62,8 +62,7 @@ export function OfferPopup() {
   };
 
   const ends = offerEndLabel();
-  const gift = soleGift ?? OFFER.gifts[0];
-  if (!gift) return null;
+  const starts = offerStartLabel();
 
   return (
     <Dialog.Root
@@ -101,33 +100,47 @@ export function OfferPopup() {
 
                 <div className="relative px-7 pb-6 pt-7 text-center">
                   <p className="text-[0.58rem] font-extrabold uppercase tracking-[0.26em] text-offer-fg/70">
-                    Website exclusive
+                    {OFFER.title}
                   </p>
 
                   <Dialog.Title asChild>
-                    <h2 className="mt-3 font-display text-[1.7rem] font-black leading-[1.08] tracking-[-0.01em]">
-                      Free {gift.name}
-                      <span aria-hidden className="ml-1.5">
-                        {gift.emoji}
+                    <h2 className="mt-3 font-display text-[1.75rem] font-black leading-[1.06] tracking-[-0.01em]">
+                      Buy 1 Get 1 Free
+                      <span className="mt-1 block text-[1.15rem] text-offer-fg/85">
+                        + flat {OFFER.discountPercent}% off
                       </span>
                     </h2>
                   </Dialog.Title>
 
                   <Dialog.Description asChild>
                     <p className="mt-2.5 text-sm leading-relaxed text-offer-fg/85">
-                      Order ₹{OFFER.minSpend} or more on this site and one goes in the bag — worth ₹
-                      {gift.worth}, nothing added to the bill.
+                      Order on this website and {OFFER.discountPercent}% comes off the whole bill —
+                      on top of the free plate.
                     </p>
                   </Dialog.Description>
 
-                  <ul className="mt-5 space-y-1.5 border-y border-offer-fg/15 py-4 text-[0.78rem] text-offer-fg/80">
-                    <li>
-                      🛵 Free delivery over ₹{CAFE.freeDeliveryOver} — and always inside{" "}
-                      {CAFE.freeDeliveryKm} km
-                    </li>
-                    <li>💳 UPI or cash on delivery</li>
-                    {ends ? <li>⏰ Offer runs until {ends}</li> : null}
+                  <ul className="mt-4 space-y-1 border-y border-offer-fg/15 py-3.5 text-left text-[0.76rem] text-offer-fg/85">
+                    {OFFER.bogo.map((b) => (
+                      <li key={b.name} className="flex items-baseline justify-between gap-3">
+                        <span>
+                          <span aria-hidden className="mr-1.5 text-offer-fg/60">
+                            ✓
+                          </span>
+                          {b.poster}
+                        </span>
+                        <span className="shrink-0 font-display font-extrabold tabular-nums">
+                          ₹{b.price}
+                        </span>
+                      </li>
+                    ))}
                   </ul>
+
+                  <p className="mt-3 text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-offer-fg/70">
+                    {starts && ends ? `${starts} – ${ends} only` : "This week only"}
+                  </p>
+                  <p className="mt-1 text-[0.7rem] text-offer-fg/60">
+                    Free delivery inside {CAFE.freeDeliveryKm} km · UPI or cash
+                  </p>
 
                   <Link
                     to="/menu"

@@ -1,4 +1,5 @@
 import { ORDERING } from "@/data/ordering";
+import { OFFER, offerLive } from "@/data/offer";
 import { track } from "@/lib/pixel";
 import { gaEvent } from "@/lib/ga";
 import {
@@ -134,7 +135,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
         const subtotal = lines.reduce((n, l) => n + l.qty * l.price, 0);
         // every box costs the same to fill, so it is counted per thing packed
         const packing = lines.reduce((n, l) => n + l.qty, 0) * ORDERING.packing;
-        return { subtotal, packing, total: subtotal + packing };
+        // The button that floats over the page has to show the same figure the
+        // cart does, or the discount looks like it was never applied. It
+        // cannot know whether this is a delivery, so it leaves the ride out —
+        // the cart itself shows that line in full.
+        const discount = offerLive() ? Math.round((subtotal * OFFER.discountPercent) / 100) : 0;
+        return { subtotal, packing, total: subtotal - discount + packing };
       })(),
       qtyOf: (key) => lines.find((l) => l.key === key)?.qty ?? 0,
       add,

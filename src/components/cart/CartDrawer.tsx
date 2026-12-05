@@ -6,7 +6,8 @@ import { itemKey, useCart, type CartLine } from "@/lib/cart";
 import { AddButton, BagIcon } from "@/components/cart/AddButton";
 import { addOns } from "@/data/menu";
 import { CAFE } from "@/data/site";
-import { OFFER, giftProgress, offerLive, soleGift } from "@/data/offer";
+import { OFFER, bogoFor, giftProgress, offerEndLabel, offerLive, soleGift } from "@/data/offer";
+import { billFor, type Bill } from "@/lib/bill";
 import { ORDERING, OTP_READY, UPI_READY } from "@/data/ordering";
 import { confirmOtp, isOtpUnavailable, otpErrorMessage, sendOtp } from "@/lib/otp";
 import { useOpenNow } from "@/components/bits";
@@ -100,17 +101,6 @@ const PAYMENTS = [
 const WHATSAPP_GREEN = "#1faa53";
 
 const money = (n: number) => `₹${n.toLocaleString("en-IN")}`;
-
-/**
- * Whether the delivery costs the guest nothing: near enough that the ride is
- * short, or big enough that the order pays for it. Either answer on its own
- * is enough.
- */
-function freeDelivery(subtotal: number, pin: Pin | null) {
-  const bySize = subtotal >= CAFE.freeDeliveryOver;
-  const byDistance = pin ? kmFromCafe(pin) <= CAFE.freeDeliveryKm : false;
-  return { free: bySize || byDistance, bySize, byDistance };
-}
 
 /**
  * The little things offered beside the order, the way the counter would ask
@@ -312,26 +302,24 @@ function LocationAsk({
 }
 
 /**
- * The line that says so, and counts down to it.
+ * Whether the ride costs anything, and what is still missing if it does.
  *
- * It earns its place in the cart rather than in the small print: somebody
- * ₹60 short of free delivery will usually add something, and nobody reads
- * the small print. The bar fills as the basket does; crossing the line turns
- * the strip green and the figure becomes the saving rather than the target.
+ * It earns its place in the cart rather than in the small print: somebody a
+ * few rupees short of a free ride will usually add something, and nobody
+ * reads the small print. The bar fills as the basket does; crossing the line
+ * turns the strip green and the charge becomes the saving.
  */
-function FreeDeliveryStrip({ subtotal, pin }: { subtotal: number; pin: Pin | null }) {
-  const { free, byDistance } = freeDelivery(subtotal, pin);
-  const left = Math.max(0, CAFE.freeDeliveryOver - subtotal);
-  const pct = Math.min(100, Math.round((subtotal / CAFE.freeDeliveryOver) * 100));
+function FreeDeliveryStrip({ bill }: { bill: Bill }) {
+  const pct = Math.min(100, Math.round((bill.subtotal / Math.max(1, CAFE.freeDeliveryOver)) * 100));
 
   return (
     <div
       className={`mb-3 overflow-hidden rounded-xl border px-4 py-3 transition-colors duration-500 ${
-        free ? "border-leaf/50 bg-leaf/10" : "border-ink/12 bg-ink/[0.03]"
+        bill.freeDelivery ? "border-leaf/50 bg-leaf/10" : "border-ink/12 bg-ink/[0.03]"
       }`}
     >
       <p className="flex items-center gap-2 text-[0.62rem] font-extrabold uppercase tracking-[0.16em]">
-        {free ? (
+        {bill.freeDelivery ? (
           <>
             <motion.span
               aria-hidden
@@ -343,151 +331,92 @@ function FreeDeliveryStrip({ subtotal, pin }: { subtotal: number; pin: Pin | nul
               ✓
             </motion.span>
             <span className="text-leaf">
-              Free delivery{byDistance ? ` · under ${CAFE.freeDeliveryKm} km` : ""}
+              Free delivery{bill.freeByDistance ? ` · under ${CAFE.freeDeliveryKm} km` : ""}
             </span>
           </>
         ) : (
           <span className="text-ink/60">
-            <span className="text-orange-ink">{money(left)}</span> more for free delivery
+            Delivery <span className="text-orange-ink">{money(ORDERING.deliveryFee)}</span> — add{" "}
+            <span className="text-orange-ink">{money(bill.toFreeDelivery)}</span> to make it free
           </span>
         )}
       </p>
 
-      {/* the bar only means anything while there is still a way to go */}
-      {!free && (
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/10">
-          <motion.div
-            className="h-full rounded-full bg-orange"
-            initial={false}
-            animate={{ width: `${pct}%` }}
-            transition={{ type: "spring", stiffness: 140, damping: 24 }}
-          />
-        </div>
-      )}
-
-      {!free && (
-        <p className="mt-1.5 text-[0.62rem] leading-relaxed text-ink/45">
-          Or free anywhere inside {CAFE.freeDeliveryKm} km of the cafe.
-        </p>
-      )}
-    </div>
-  );
-}
-
-/**
- * The free gift, and how far away it is.
- *
- * The band at the top of the page has already made the promise; this is where
- * it is kept. Below the spend it is a bar with a number on it, which is the
- * only form of this that ever makes anybody add another dish. At the spend it
- * becomes a choice, and the choice has to be made deliberately — a gift picked
- * for somebody is one they did not want.
- *
- * The gift is never a cart line. It costs nothing, so it must not be packed
- * for, counted, or totalled; it joins the order on its way out instead.
- */
-function GiftStrip({
-  subtotal,
-  gift,
-  onPick,
-}: {
-  subtotal: number;
-  gift: string | null;
-  onPick: (name: string | null) => void;
-}) {
-  const { unlocked, left, pct } = giftProgress(subtotal);
-
-  return (
-    <div
-      className={`mb-3 overflow-hidden rounded-xl border px-4 py-3 transition-colors duration-500 ${
-        unlocked ? "border-offer/35 bg-offer/[0.06]" : "border-ink/12 bg-ink/[0.03]"
-      }`}
-    >
-      <p className="flex items-center gap-2 text-[0.62rem] font-extrabold uppercase tracking-[0.16em]">
-        {unlocked ? (
-          <>
-            <motion.span
-              aria-hidden
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 500, damping: 18 }}
-              className="grid size-4 place-items-center rounded-full bg-offer text-[0.6rem] text-offer-fg"
-            >
-              ✓
-            </motion.span>
-            <span className="text-offer">
-              {soleGift ? `Free ${soleGift.name} added` : "Free gift unlocked"}
-            </span>
-          </>
-        ) : (
-          <span className="text-ink/60">
-            <span className="text-orange-ink">{money(left)}</span> more for a free gift
-          </span>
-        )}
-      </p>
-
-      {!unlocked && (
+      {!bill.freeDelivery && (
         <>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/10">
             <motion.div
-              className="h-full rounded-full bg-offer"
+              className="h-full rounded-full bg-orange"
               initial={false}
               animate={{ width: `${pct}%` }}
               transition={{ type: "spring", stiffness: 140, damping: 24 }}
             />
           </div>
           <p className="mt-1.5 text-[0.62rem] leading-relaxed text-ink/45">
-            Order over ₹{OFFER.minSpend} and {soleGift ? "a" : "pick"}{" "}
-            {OFFER.gifts.map((g) => g.name).join(" or ")}{" "}
-            {soleGift ? "comes with it, on the house" : "is on the house"}.
+            Free on anything over {money(CAFE.freeDeliveryOver)}, and free anywhere inside{" "}
+            {CAFE.freeDeliveryKm} km whatever it costs.
           </p>
         </>
       )}
+    </div>
+  );
+}
 
-      {unlocked && soleGift && (
-        <p className="mt-1.5 flex items-center gap-2 text-[0.62rem] leading-relaxed text-ink/55">
-          <span aria-hidden className="text-sm">
-            {soleGift.emoji}
-          </span>
-          One {soleGift.name}, worth {money(soleGift.worth)}, goes to the kitchen with your order.
+/**
+ * The anniversary, in the cart.
+ *
+ * The band at the top of the page and the card on arrival have both made the
+ * promise; this is where it is kept, beside the money, where somebody deciding
+ * whether to add one more thing can see it.
+ *
+ * The free plates are never cart lines. They cost nothing, so they must not be
+ * packed for, counted or totalled — they are named here and again in the
+ * message to the kitchen, and the bill does not move.
+ */
+function OfferStrip({ lines }: { lines: CartLine[] }) {
+  const earned = lines.filter((l) => bogoFor(l.name, l.variant));
+  const missing = OFFER.bogo.filter(
+    (b) => !lines.some((l) => bogoFor(l.name, l.variant)?.name === b.name),
+  );
+  const ends = offerEndLabel();
+
+  return (
+    <div className="mb-3 overflow-hidden rounded-xl border border-offer/35 bg-offer/[0.06] px-4 py-3">
+      <p className="flex items-center gap-2 text-[0.62rem] font-extrabold uppercase tracking-[0.16em]">
+        <motion.span
+          aria-hidden
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ type: "spring", stiffness: 500, damping: 18 }}
+          className="grid size-4 place-items-center rounded-full bg-offer text-[0.6rem] text-offer-fg"
+        >
+          %
+        </motion.span>
+        <span className="text-offer">{OFFER.discountPercent}% off — already taken off below</span>
+      </p>
+
+      {earned.length > 0 && (
+        <ul className="mt-2 space-y-1">
+          {earned.map((l) => (
+            <li
+              key={l.key}
+              className="flex items-center gap-2 text-[0.68rem] font-semibold text-leaf"
+            >
+              <span aria-hidden>🎁</span>
+              <span>
+                {l.qty} × {l.name}
+                {l.variant ? ` (${l.variant})` : ""} — {l.qty} more free
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {missing.length > 0 && (
+        <p className="mt-1.5 text-[0.62rem] leading-relaxed text-ink/50">
+          Buy 1 get 1 free{ends ? ` until ${ends}` : ""} on{" "}
+          {missing.map((b) => b.poster).join(", ")}.
         </p>
-      )}
-
-      {unlocked && !soleGift && (
-        <>
-          <p className="mt-1.5 text-[0.62rem] leading-relaxed text-ink/55">
-            Pick one — it goes to the kitchen with your order.
-          </p>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {OFFER.gifts.map((g) => {
-              const picked = gift === g.name;
-              return (
-                <li key={g.name}>
-                  <button
-                    type="button"
-                    aria-pressed={picked}
-                    onClick={() => onPick(picked ? null : g.name)}
-                    className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors duration-300 ${
-                      picked
-                        ? "border-offer bg-offer text-offer-fg"
-                        : "border-ink/12 bg-paper-warm text-ink hover:border-offer/40"
-                    }`}
-                  >
-                    <span aria-hidden>{g.emoji}</span>
-                    {g.name}
-                    <span
-                      className={`font-display text-xs font-extrabold tabular-nums ${
-                        picked ? "text-offer-fg/70" : "text-ink/35"
-                      }`}
-                    >
-                      <s>{money(g.worth)}</s> FREE
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </>
       )}
     </div>
   );
@@ -553,9 +482,7 @@ const upiLink = (amount: number, orderNo: string) =>
 
 function orderMessage(
   lines: CartLine[],
-  subtotal: number,
-  packing: number,
-  total: number,
+  bill: Bill,
   d: Details,
   orderNo: string,
   payment: string,
@@ -581,19 +508,30 @@ function orderMessage(
       // the free gift carries no price, and saying ₹0 reads like a mistake
       return l.price === 0 ? `• ${dish} 🎁` : `• ${dish} — ${money(l.qty * l.price)}`;
     }),
+    // The free plates are not cart lines and carry no price, so the kitchen is
+    // told about them in their own words — this is the only place it learns to
+    // make two of something.
+    ...(bill.freebies.length
+      ? [
+          "",
+          "*🎁 BUY 1 GET 1 — send these twice:*",
+          ...bill.freebies.map(
+            (f) => `• ${f.name}${f.variant ? ` (${f.variant})` : ""} — ${f.qty} extra free`,
+          ),
+        ]
+      : []),
     "",
-    packing > 0 ? `Items: ${money(subtotal)}` : null,
-    packing > 0 ? `Packing: ${money(packing)}` : null,
-    `*Total: ${money(total)}*`,
-    delivery
-      ? freeDelivery(subtotal, pin).free
-        ? `_Free delivery — ${
-            freeDelivery(subtotal, pin).byDistance
-              ? `inside ${CAFE.freeDeliveryKm} km`
-              : `order over ₹${CAFE.freeDeliveryOver}`
-          }_`
-        : "_Delivery charge, if any, to be confirmed_"
+    `Items: ${money(bill.subtotal)}`,
+    bill.discount > 0
+      ? `Website discount ${OFFER.discountPercent}%: −${money(bill.discount)}`
       : null,
+    bill.packing > 0 ? `Packing: ${money(bill.packing)}` : null,
+    delivery
+      ? bill.deliveryFee === 0
+        ? `Delivery: FREE${bill.freeByDistance ? ` (inside ${CAFE.freeDeliveryKm} km)` : ` (over ₹${CAFE.freeDeliveryOver})`}`
+        : `Delivery: ${money(bill.deliveryFee)}`
+      : null,
+    `*Total: ${money(bill.total)}*`,
     "",
     "━━━━━━━━━━━━━━",
     "*2 · WHO, WHERE, HOW PAID*",
@@ -1029,9 +967,7 @@ export function CartDrawer() {
         : lines;
     const text = orderMessage(
       sentLines,
-      subtotal,
-      packing,
-      total,
+      bill,
       details,
       no,
       payment,
@@ -1065,14 +1001,14 @@ ${mapLink(pin)}`
         ...(details.notes.trim() ? { notes: details.notes } : {}),
         payment,
         paid,
-        total,
+        total: bill.total,
         lines: sentLines,
       });
       // An order handed to WhatsApp, not yet confirmed at the counter: the
       // cafe still has to accept it, so treat this number as orders placed
       // rather than money in the till.
       track("Purchase", {
-        value: total,
+        value: bill.total,
         currency: "INR",
         num_items: count,
         content_type: "product",
@@ -1082,7 +1018,7 @@ ${mapLink(pin)}`
       gaEvent("purchase", {
         transaction_id: no,
         currency: "INR",
-        value: total,
+        value: bill.total,
         payment_type: payment,
         items: lines.map((l) => ({
           item_name: l.variant ? `${l.name} (${l.variant})` : l.name,
@@ -1292,6 +1228,10 @@ ${mapLink(pin)}`
   };
 
   const delivery = details.type === "delivery";
+  // Every rupee the guest is shown, and every rupee the kitchen is told about,
+  // comes from here. Worked out on each render because it depends on what is
+  // in the cart, whether it is being delivered, and how far away they are.
+  const bill = billFor({ lines, delivery, km: pin ? kmFromCafe(pin) : null });
   const payNow = details.payment === "upi" && UPI_READY;
   const steps = payNow ? 3 : 2;
   const stepNo = { cart: 1, details: 2, verify: 2, pay: 3, done: steps }[step];
@@ -1309,29 +1249,47 @@ ${mapLink(pin)}`
       {/* In the cart it is a nudge and the order type is not settled yet; once
           somebody has said they are collecting it themselves, a line about
           free delivery is just noise in their way. */}
-      {offerLive() && <GiftStrip subtotal={subtotal} gift={gift} onPick={setGift} />}
-      {delivery && <FreeDeliveryStrip subtotal={subtotal} pin={pin} />}
-      {packing > 0 && (
-        <div className="mb-2 space-y-1 text-xs text-ink/60">
-          <p className="flex items-baseline justify-between">
-            <span>
-              {count} {count === 1 ? "item" : "items"}
-            </span>
-            <span className="tabular-nums">{money(subtotal)}</span>
+      {offerLive() && <OfferStrip lines={lines} />}
+      {delivery && <FreeDeliveryStrip bill={bill} />}
+
+      <div className="mb-2 space-y-1 text-xs text-ink/60">
+        <p className="flex items-baseline justify-between">
+          <span>
+            {count} {count === 1 ? "item" : "items"}
+          </span>
+          <span className="tabular-nums">{money(bill.subtotal)}</span>
+        </p>
+        {bill.discount > 0 && (
+          <p className="flex items-baseline justify-between font-semibold text-leaf">
+            <span>Website discount · {OFFER.discountPercent}%</span>
+            <span className="tabular-nums">−{money(bill.discount)}</span>
           </p>
+        )}
+        {bill.packing > 0 && (
           <p className="flex items-baseline justify-between">
             <span>
               Packing · {count} × {money(ORDERING.packing)}
             </span>
-            <span className="tabular-nums">{money(packing)}</span>
+            <span className="tabular-nums">{money(bill.packing)}</span>
           </p>
-        </div>
-      )}
+        )}
+        {delivery && (
+          <p className="flex items-baseline justify-between">
+            <span>Delivery</span>
+            <span
+              className={`tabular-nums ${bill.deliveryFee === 0 ? "font-semibold text-leaf" : ""}`}
+            >
+              {bill.deliveryFee === 0 ? "Free" : money(bill.deliveryFee)}
+            </span>
+          </p>
+        )}
+      </div>
+
       <div className="flex items-baseline justify-between">
         <span className="text-[0.6rem] font-extrabold uppercase tracking-[0.24em] text-ink/65">
-          {packing > 0 ? "To pay" : `Total · ${count} ${count === 1 ? "item" : "items"}`}
+          To pay
         </span>
-        <span className="font-display text-2xl font-black tabular-nums">{money(total)}</span>
+        <span className="font-display text-2xl font-black tabular-nums">{money(bill.total)}</span>
       </div>
     </>
   );
@@ -1540,13 +1498,13 @@ ${mapLink(pin)}`
                         type="button"
                         onClick={() => {
                           track("InitiateCheckout", {
-                            value: total,
+                            value: bill.total,
                             currency: "INR",
                             num_items: count,
                           });
                           gaEvent("begin_checkout", {
                             currency: "INR",
-                            value: total,
+                            value: bill.total,
                             items: lines.map((l) => ({
                               item_name: l.variant ? `${l.name} (${l.variant})` : l.name,
                               price: l.price,

@@ -21,6 +21,14 @@ export const ORDERING = {
    * from the cart, the message and the bill on its own.
    */
   packing: 10,
+
+  /**
+   * What a delivery costs when it is not free — that is, outside the free
+   * distance and under the free-delivery spend. It used to say the charge
+   * would be confirmed on WhatsApp, which left the guest agreeing to a number
+   * nobody had told them. Set it to 0 and delivery is free to everyone.
+   */
+  deliveryFee: 99,
   upiId: "paytm.s1r5ob1@pty" as string,
   /** the name we ask the guest's UPI app to show */
   upiName: "Twin's Golden Cafe",
