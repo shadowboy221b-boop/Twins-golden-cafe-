@@ -30,18 +30,22 @@ export const GOOGLE = {
   url: "https://maps.google.com/?cid=10855196564753764769",
 
   /**
-   * Where "Leave a review" sends somebody.
+   * Where "Leave a review" sends somebody: straight into the review box, not
+   * to the listing to find it themselves.
    *
-   * This opens the listing, from which writing a review is one more tap. There
-   * is a link that opens the review box itself, and Google gives it to the
-   * owner: Business Profile → Ask for reviews → the short `g.page/r/…/review`
-   * address. Paste that here and the extra tap goes away.
+   * The `#lrd=` fragment is Google's own: the two hexadecimal halves are this
+   * listing, and the `3` after them is the write-a-review pane. `ludocid` is
+   * the same listing again in decimal, which makes the result page open on it
+   * rather than on whatever the words happen to match. Opened while signed in,
+   * it shows the stars; signed out, it asks them to sign in first, which is
+   * Google's rule and not something a link can get around.
    *
    * Review count is the single strongest thing in how Google ranks a cafe on
    * the map, and asking is the only way it moves — so the ask belongs on the
    * page and at the end of an order, not in a leaflet nobody reads.
    */
-  reviewUrl: "https://maps.google.com/?cid=10855196564753764769",
+  reviewUrl:
+    "https://www.google.com/search?q=Twin%27s+Golden+Cafe+Arani&ludocid=10855196564753764769#lrd=0x3bad293e122f1ecf:0x96a567c3293051a1,3,,,",
 };
 
 export const REVIEWS: Review[] = [
