@@ -369,6 +369,42 @@ function PriceCol({
   );
 }
 
+/**
+ * The counters the cafe has written a page about, and the page.
+ *
+ * The menu is the most-crawled page on the site after the home page, and
+ * until now it pointed at nothing — every link out of it went to the cart.
+ * A line under the heading of the six counters that have a page of their own
+ * sends a reader who is still deciding to the piece that decides it, and
+ * sends a crawler to a page that would otherwise only be reachable from the
+ * blog index.
+ *
+ * One counter per page, not every counter that mentions the dish: three
+ * links to the same burger post would be three times the clutter for no more
+ * weight than the first one carries.
+ */
+const READS: Record<string, { label: string; to: string }> = {
+  pizza: { label: "Read: pizza in Arani, and what each one costs", to: "/blog/pizza-in-arani" },
+  "burgers-veg": {
+    label: "Read: every burger on the board, veg and chicken",
+    to: "/blog/burgers-in-arani",
+  },
+  korean: {
+    label: "Read: why the Korean chicken is fried twice",
+    to: "/korean-fried-chicken",
+  },
+  "momos-veg": { label: "Read: the momos, steamed against fried", to: "/blog/momos-in-arani" },
+  "bread-omelette": {
+    label: "Read: bread omelette in Arani, all four of them",
+    to: "/blog/bread-omelette-in-arani",
+  },
+  kunafa: { label: "Read: what kunafa is, and why it costs what it does", to: "/blog/kunafa-in-arani" },
+  "fresh-juices": {
+    label: "Read: seventeen juices, pressed when you order",
+    to: "/blog/fresh-juice-in-arani",
+  },
+};
+
 function Category({
   id,
   title: catTitle,
@@ -405,6 +441,16 @@ function Category({
           </p>
         </MaskReveal>
       </div>
+
+      {READS[id] && (
+        <Link
+          to={READS[id]!.to}
+          className="mt-3 inline-flex items-center gap-1.5 text-[0.62rem] font-extrabold uppercase tracking-[0.18em] text-orange-ink transition-colors duration-200 hover:text-ink"
+        >
+          {READS[id]!.label}
+          <span aria-hidden>→</span>
+        </Link>
+      )}
 
       {/* Two tight columns, the way a printed menu sets a long list — but a
           counter that sells one thing stays in one column, or the dish sits

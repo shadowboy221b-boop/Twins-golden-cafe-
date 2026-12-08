@@ -13,6 +13,7 @@ import { WaffleSpecial } from "@/components/home/WaffleSpecial";
 import { CategoriesPreview } from "@/components/home/HomeSections";
 import { VegSpecial } from "@/components/home/VegSpecial";
 import { JuiceBar } from "@/components/home/JuiceBar";
+import { FromTheKitchen } from "@/components/home/FromTheKitchen";
 import { Reviews } from "@/components/home/Reviews";
 import { FindUs } from "@/components/home/FindUs";
 import { ld, restaurantSchema, pageSchema } from "@/data/seo";
@@ -62,6 +63,7 @@ function Index() {
         <WaffleSpecial />
         <JuiceBar />
         <CategoriesPreview />
+        <FromTheKitchen />
         <Reviews />
         <FindUs />
 

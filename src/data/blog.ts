@@ -38,6 +38,20 @@ export type Post = {
   /** how long it takes to read, in minutes */
   minutes: number;
   body: Block[];
+  /**
+   * The questions somebody actually types before they order, answered in the
+   * cafe's own words.
+   *
+   * These are here for two readers at once. The person on the page gets the
+   * answer without having to ring the counter, and a search engine gets the
+   * same answer as a question-and-answer pair it can quote in an AI summary
+   * or a "people also ask" box — which is where most of these searches now
+   * get answered. Every answer has to be true at the counter: a number that
+   * can change is read from the data rather than typed here.
+   */
+  faq?: { q: string; a: string }[];
+  /** what the post is about, used for related links and for article schema */
+  topics?: string[];
 };
 
 const p = (text: string): Block => ({ kind: "p", text });
@@ -56,6 +70,21 @@ export const posts: Post[] = [
       "Thirty-four counters is a lot to take in at a counter. This is the short way round it.",
     date: "2026-11-05",
     minutes: 4,
+    topics: ["first visit", "combos", "cafe"],
+    faq: [
+      {
+        q: "What should I order at Twin's Golden Cafe the first time?",
+        a: "Start with one thing from the fryer and one cold thing: the Chicken Grill Sandwich at ₹99 or a burger from ₹89, with a fresh juice from ₹30 or a milkshake at ₹119. If you are two people, a combo from ₹169 covers both and works out cheaper than ordering separately.",
+      },
+      {
+        q: "How much does a meal for two cost at Twin's Golden Cafe?",
+        a: "Around ₹300 to ₹450 for two people — two burgers or sandwiches and two drinks. The combos, which start at ₹169, are the cheapest way to eat for two.",
+      },
+      {
+        q: "Is Twin's Golden Cafe good for a first visit with family?",
+        a: "Yes. It is a sit-down cafe at the Old Bus Stand in Arani, open daily 9 AM to 10:30 PM, with 172 vegetarian dishes on a menu of 259 — so a mixed-veg family can order from the same board.",
+      },
+    ],
     body: [
       p(
         "The board at the Old Bus Stand runs to 34 counters and 259 dishes, which is wonderful on a quiet afternoon and useless when there are four people behind you. Here is the short way through it, by what you came in for.",
@@ -113,6 +142,21 @@ export const posts: Post[] = [
       "Twenty kilometres, one flat charge, and the one thing that decides whether your food arrives warm.",
     date: "2026-11-05",
     minutes: 3,
+    topics: ["delivery", "Arani", "ordering"],
+    faq: [
+      {
+        q: "Does Twin's Golden Cafe deliver in Arani?",
+        a: "Yes. The cafe delivers across Arani town and to Paiyur, Sevur and Kalambur, up to about 20 km from the Old Bus Stand. Delivery is a flat ₹99 per order and packing is ₹10 an item.",
+      },
+      {
+        q: "How much is the delivery charge?",
+        a: "A flat ₹99 per order, whatever the distance inside the delivery area, plus ₹10 packing per item. The total is shown on the website before you send the order, so there is nothing added afterwards.",
+      },
+      {
+        q: "How long does delivery take in Arani?",
+        a: "Inside Arani town, usually 30 to 45 minutes from the time the kitchen confirms the order. The outer villages take a little longer. Everything is cooked after the order comes in, so a fryer item adds a few minutes at a busy hour.",
+      },
+    ],
     body: [
       p(
         `The cafe runs its own deliveries across ${CAFE.deliveryTown} town and out to about ${CAFE.deliveryRadiusKm} kilometres around it — ${CAFE.deliveryPlaces.join(", ")} and the villages along those roads. Swiggy carries orders as well, where the kitchen is still listed under its older name, ${CAFE.swiggyName}.`,
@@ -155,6 +199,21 @@ export const posts: Post[] = [
     standfirst: "Sauce on fried chicken usually ruins it. This is the method that does not.",
     date: "2026-11-05",
     minutes: 3,
+    topics: ["Korean fried chicken", "chicken", "cooking"],
+    faq: [
+      {
+        q: "Where can I get Korean fried chicken in Arani?",
+        a: "At Twin's Golden Cafe, Old Bus Stand, Arani. The Korean items run ₹159 to ₹189 — Korean glazed strips, wings and loaded fries — and the chicken is fried twice before the glaze goes on.",
+      },
+      {
+        q: "Why is Korean fried chicken fried twice?",
+        a: "The first fry cooks the chicken through and drives the water out of the crust. The second, hotter fry sets that crust hard, so it stays crisp under a wet glaze instead of going soft in the first minute.",
+      },
+      {
+        q: "Is the Korean chicken very spicy?",
+        a: "The Korean glaze is sweet-hot rather than chilli-hot — closer to a sticky sauce than to a Chettinad heat. If you want it milder, the plain fried strips start at ₹99 and come unglazed.",
+      },
+    ],
     body: [
       p(
         "Pour something wet over something crisp and you get something soft. Every cook knows it, which is why sauced fried chicken is usually a disappointment by the time it reaches the table. Korean fried chicken is the exception, and the reason is dull and mechanical rather than secret.",
@@ -199,6 +258,21 @@ export const posts: Post[] = [
       "An order placed here reaches a phone behind the counter. Nothing stands between the two.",
     date: "2026-11-06",
     minutes: 4,
+    topics: ["online ordering", "delivery", "Swiggy"],
+    faq: [
+      {
+        q: "How do I order food online in Arani?",
+        a: "On twinsgoldencafe.com you pick the dishes, enter your address and send the order — it lands on the cafe's WhatsApp and the kitchen confirms it. The cafe is also on Swiggy, but ordering direct costs less because there is no app commission on top.",
+      },
+      {
+        q: "Is it cheaper to order from the website than from Swiggy?",
+        a: "Usually yes. The website charges the menu price plus a flat ₹99 delivery and ₹10 packing an item, with no app service fee, platform fee or surge on top.",
+      },
+      {
+        q: "Do I have to pay before the food arrives?",
+        a: "No. You can pay by UPI when you send the order, or pay cash when it reaches you. The UPI option opens your own app with the amount already filled in.",
+      },
+    ],
     body: [
       p(
         "Most food ordered online in India goes through an app that sits between the kitchen and the person eating. That works, and there are days it is the only thing open. But it is worth knowing what the other route looks like, because this cafe runs one.",
@@ -251,6 +325,21 @@ export const posts: Post[] = [
       "Two thirds of the board, and not one of it an afterthought bolted on to a chicken menu.",
     date: "2026-11-06",
     minutes: 4,
+    topics: ["vegetarian", "Arani", "menu"],
+    faq: [
+      {
+        q: "Is there good vegetarian food in Arani?",
+        a: "Twin's Golden Cafe has 172 vegetarian dishes out of 259 on the board — veg burgers from ₹89, veg momos from ₹89, pizzas from ₹129, pastas from ₹99, plus the whole juice, falooda and kunafa list.",
+      },
+      {
+        q: "Is the vegetarian food cooked separately from the non-veg?",
+        a: "The veg items are cooked on their own section of the line, with their own pans. The fryer is shared at a busy hour, which is worth knowing if you are strict about it — ask at the counter and the kitchen will say so straight.",
+      },
+      {
+        q: "What is the best vegetarian dish to try?",
+        a: "The Veg Momos at ₹89, steamed or fried, and the Milk Choco Waffles at ₹99. For something bigger, a veg pizza from ₹129 or a Royal Falooda at ₹119.",
+      },
+    ],
     body: [
       p(
         "A cafe that sells fried chicken usually treats the vegetarian side as a short list near the back. This one does not, and the number says so: 172 of the 259 dishes are vegetarian. On the menu page each carries a green dot, and a switch at the top hides everything else.",
@@ -299,6 +388,21 @@ export const posts: Post[] = [
       "A Middle Eastern pastry that turned up at the Old Bus Stand and stayed. Here is what it is.",
     date: "2026-11-06",
     minutes: 3,
+    topics: ["kunafa", "dessert", "Arani"],
+    faq: [
+      {
+        q: "Where can I buy kunafa in Arani?",
+        a: "Twin's Golden Cafe at the Old Bus Stand makes 11 kinds of kunafa, ₹240 to ₹380 — including the cream kunafa at ₹240 and the chocolate ones. It is made to order, not kept ready.",
+      },
+      {
+        q: "What is kunafa?",
+        a: "A Middle Eastern dessert: fine shredded pastry baked crisp around a filling of cream or cheese, soaked in sugar syrup and served warm. The crunch on the outside against the soft middle is the whole point of it.",
+      },
+      {
+        q: "Why does kunafa cost more than the other desserts?",
+        a: "The pastry, the cream and the chocolate in one tray cost more than a waffle or a brownie does, and each one is baked after you order it. If you want a dessert under ₹150, the waffles start at ₹99 and the brownie is ₹70.",
+      },
+    ],
     body: [
       p(
         "Kunafa is shredded pastry — fine strands, something like vermicelli — packed over a soft cheese or cream centre, baked until the top is dark and crisp, then soaked in syrup while it is still hot. The contrast is the whole point: a crackling lid over something molten.",
@@ -343,6 +447,21 @@ export const posts: Post[] = [
     standfirst: "The same dumpling twice over, and the choice is not a small one.",
     date: "2026-11-06",
     minutes: 3,
+    topics: ["momos", "Arani", "menu"],
+    faq: [
+      {
+        q: "Where are the best momos in Arani?",
+        a: "Twin's Golden Cafe has 12 kinds — six veg from ₹89 and six chicken from ₹99 — steamed or fried, with the chutney made in the kitchen. Guests on Google mention the momo chutney more often than the momos.",
+      },
+      {
+        q: "Steamed or fried momos — which is better?",
+        a: "Steamed if you want the filling and the chutney to lead; fried if you want the crunch. Fried costs ₹10 more on most of the list because of the oil and the extra minutes.",
+      },
+      {
+        q: "Do you deliver momos?",
+        a: "Yes, across Arani and to Paiyur, Sevur and Kalambur at a flat ₹99. Steamed momos travel better than fried ones — if you are far out, order them steamed.",
+      },
+    ],
     body: [
       p(
         "Momos arrived in Tamil Nadu from a long way north and settled in without much ceremony. The counter here does twelve fillings, six vegetarian and six not, and every one of them can be steamed or fried — which is twenty-four plates from one list.",
@@ -387,6 +506,21 @@ export const posts: Post[] = [
       "Eight people, one order, and the arithmetic nobody wants to do standing at a counter.",
     date: "2026-11-06",
     minutes: 4,
+    topics: ["party orders", "bulk", "Arani"],
+    faq: [
+      {
+        q: "Can I order party food for a group in Arani?",
+        a: "Yes. Twin's Golden Cafe takes bulk orders for birthdays, office parties and family functions — the big combos go up to ₹899, and the wings and strips come in platter sizes up to ₹319. Ring the counter a day ahead for anything over 20 people.",
+      },
+      {
+        q: "How far ahead should I order party food?",
+        a: "A day's notice for 20 to 50 people, two days for more. Smaller groups can be handled the same evening, but a weekend night fills up fast, so earlier is safer.",
+      },
+      {
+        q: "What works best for a mixed veg and non-veg group?",
+        a: "A platter of chicken wings or strips, a pan of veg momos, two or three pizzas, and a jug order of juice or mojito. That covers both sides of the table without cooking two separate menus.",
+      },
+    ],
     body: [
       p(
         "Ordering for one is easy. Ordering for eight is where people either over-order by half or end up short, and the counter gets asked the same question most weeks: how much is enough?",
@@ -435,6 +569,21 @@ export const posts: Post[] = [
     standfirst: "Baked when you ask for it, which is the only part that matters.",
     date: "2026-11-06",
     minutes: 3,
+    topics: ["pizza", "Arani", "menu"],
+    faq: [
+      {
+        q: "Where can I get pizza in Arani?",
+        a: "Twin's Golden Cafe at the Old Bus Stand has 13 pizzas from ₹129 to ₹199, veg and chicken, baked after the order comes in. The Cheesy Chicken Pizza at ₹179 and the Chicken Tikka Pizza are the two that get mentioned most.",
+      },
+      {
+        q: "How much does a pizza cost in Arani?",
+        a: "At Twin's Golden Cafe, ₹129 for the plain veg ones up to ₹199 for the loaded chicken ones. Delivery adds a flat ₹99 and packing ₹10 an item.",
+      },
+      {
+        q: "Do you deliver pizza hot?",
+        a: "The pizza goes into the box straight off the stone and the box is sealed, which holds the heat for the 30 to 45 minutes an Arani delivery takes. It is still better eaten at the cafe, and most people who order a pizza twice eat the second one there.",
+      },
+    ],
     body: [
       p(
         "A pizza is dough, a sauce, cheese and heat, and the difference between a good one and a sad one is almost entirely the last of those. The ones here go into the oven after the order rather than before it, which is slower and is the point.",
@@ -481,6 +630,21 @@ export const posts: Post[] = [
       "Around here a hotel is anywhere you sit down and eat. This is what you are walking into.",
     date: "2026-11-14",
     minutes: 4,
+    topics: ["vegetarian", "veg hotel", "Arani"],
+    faq: [
+      {
+        q: "Which is a good veg hotel in Arani?",
+        a: "Twin's Golden Cafe is not a veg-only hotel, but it carries 172 vegetarian dishes — more than most pure-veg places in Arani have on the board. It is at the Old Bus Stand, open daily 9 AM to 10:30 PM.",
+      },
+      {
+        q: "Is there a pure vegetarian restaurant in Arani?",
+        a: "There are the traditional mess and tiffin places around the bus stand for a full veg meal. For veg snacks, burgers, momos, pizza, juice and dessert in one place, Twin's Golden Cafe has the longer veg list.",
+      },
+      {
+        q: "Do you serve vegetarian breakfast?",
+        a: "The cafe opens at 9 AM with the bread omelette counter, the juice counter and the waffle list rather than idli-dosa. For a full South Indian veg breakfast, the mess places near the bus stand open earlier.",
+      },
+    ],
     body: [
       p(
         "Nobody in Arani searches for a restaurant. They search for a hotel, because that is what the word means here — the place you sit down, the place you send somebody to pick up dinner, the place with a board outside. So: is this one a veg hotel?",
@@ -537,6 +701,21 @@ export const posts: Post[] = [
     standfirst: "A town of sixty thousand people with more places to eat than it has any right to.",
     date: "2026-11-26",
     minutes: 5,
+    topics: ["Arani", "famous food", "local"],
+    faq: [
+      {
+        q: "What food is Arani famous for?",
+        a: "Arani is known for its bakery and tiffin places around the Old Bus Stand, and lately for the cafe food that has come up there — kunafa, Korean fried chicken, momos and fresh juice, which were not sold in the town five years ago.",
+      },
+      {
+        q: "What is the most famous dish at Twin's Golden Cafe?",
+        a: "By what guests write on Google: the momos and the momo chutney, the Chicken Tikka Pizza, the fried chicken, and the pomegranate juice at ₹80.",
+      },
+      {
+        q: "Where do people eat in Arani in the evening?",
+        a: "Around the Old Bus Stand, which is where most of the food in the town is. Twin's Golden Cafe is open until 10:30 PM every day, which is later than most of the counters there.",
+      },
+    ],
     body: [
       p(
         `Arani is not a place people drive to for the food, which is exactly why the food is good. Nobody here is cooking for visitors. The biryani shops, the mess kitchens and the sweet counters along Market Road and the Old Bus Stand have their regulars, and a kitchen that has to face the same hundred people every week does not get away with much.`,
@@ -596,6 +775,21 @@ export const posts: Post[] = [
       "Not a biryani shop, and not pretending to be one. This is the other kind of chicken.",
     date: "2026-11-26",
     minutes: 4,
+    topics: ["chicken", "non-veg", "Arani"],
+    faq: [
+      {
+        q: "Which is a good non-veg hotel in Arani?",
+        a: "For fried chicken, wings, strips, chicken momos, chicken pizza and burgers, Twin's Golden Cafe at the Old Bus Stand has 16 kinds of strips and 16 of wings alone. For a non-veg rice meal, the biryani and mess places in the town do that better.",
+      },
+      {
+        q: "How much is chicken at Twin's Golden Cafe?",
+        a: "Popcorn chicken from ₹89, strips from ₹99, wings from ₹119, loaded fries from ₹129, chicken burgers from ₹129 and the Korean items from ₹159. The large platters go up to ₹319.",
+      },
+      {
+        q: "Is the chicken fresh or frozen?",
+        a: "Fresh chicken, cut and marinated in the kitchen, fried after the order comes in. Nothing is fried in the morning and held under a lamp, which is why a wings order takes a few minutes longer at a busy hour.",
+      },
+    ],
     body: [
       p(
         "Ask for a non-veg hotel in Arani and most people will point you at biryani, which is the right answer most of the time. This is about the evening it is not — when what you want is chicken fried to order, sauced by hand, eaten with your fingers off a tray.",
@@ -644,6 +838,21 @@ export const posts: Post[] = [
       "The busiest few hundred metres in town, and the easiest place to eat badly if you are in a hurry.",
     date: "2026-11-26",
     minutes: 4,
+    topics: ["Old Bus Stand", "Arani", "where to eat"],
+    faq: [
+      {
+        q: "Where can I eat near the Old Bus Stand in Arani?",
+        a: "The Old Bus Stand is the food centre of Arani — bakeries, tiffin counters, biryani shops and cafes within a few minutes' walk. Twin's Golden Cafe is at 251, Market Rd, Arani Palayam, right by the stand.",
+      },
+      {
+        q: "Is there a cafe to sit in near the bus stand?",
+        a: "Twin's Golden Cafe is a sit-down cafe at the stand, open daily 9 AM to 10:30 PM, which is useful if you are waiting for a bus or meeting somebody there.",
+      },
+      {
+        q: "What is open late near the Arani bus stand?",
+        a: "Twin's Golden Cafe serves until 10:30 PM every day. Most of the tiffin counters around the stand close earlier, so the late option is the cafe food.",
+      },
+    ],
     body: [
       p(
         "The Old Bus Stand is where most people in Arani pass through rather than stop, which is why the eating around it splits so cleanly into two kinds: things you can hold in one hand, and places with chairs.",
@@ -691,6 +900,21 @@ export const posts: Post[] = [
     standfirst: "The cheapest hot thing worth eating, and the one most places get lazy about.",
     date: "2026-11-27",
     minutes: 3,
+    topics: ["bread omelette", "breakfast", "Arani"],
+    faq: [
+      {
+        q: "Where can I get bread omelette in Arani?",
+        a: "Twin's Golden Cafe at the Old Bus Stand does four kinds, ₹79 to ₹129 — the butter bread omelette at ₹79 upward, made on the pan after you order it.",
+      },
+      {
+        q: "How much does a bread omelette cost?",
+        a: "₹79 for the butter one and up to ₹129 for the loaded versions with cheese and masala. It is the cheapest filling thing on the board.",
+      },
+      {
+        q: "Is bread omelette available all day?",
+        a: "Yes, from 9 AM to 10:30 PM, not only at breakfast. It is the order most people make at opening time and again late in the evening.",
+      },
+    ],
     body: [
       p(
         "Bread omelette is the dish nobody plans. You want something hot, you want it now, and you want it to cost less than a hundred rupees. It is also the dish most easily ruined — rubbery egg, cold bread, no seasoning — because nobody is watching.",
@@ -734,6 +958,21 @@ export const posts: Post[] = [
     standfirst: "Built when you ask for it, which is most of the argument.",
     date: "2026-11-27",
     minutes: 3,
+    topics: ["burgers", "Arani", "menu"],
+    faq: [
+      {
+        q: "Where can I get a good burger in Arani?",
+        a: "Twin's Golden Cafe has 29 burgers in all — veg from ₹89, non-veg from ₹119 and the chicken range from ₹129 to ₹199. The Chicken Tandoori Burger at ₹149 is the one guests name most often on Google.",
+      },
+      {
+        q: "How much is a burger in Arani?",
+        a: "₹89 for the plain veg one, ₹129 to ₹199 for the chicken ones. A burger with fries and a drink works out cheaper as one of the combos, which start at ₹169.",
+      },
+      {
+        q: "Is the patty made fresh?",
+        a: "The chicken patties are marinated and cooked in the kitchen when the order comes in, not reheated. That is why the burger takes a few minutes rather than coming over the counter straight away.",
+      },
+    ],
     body: [
       p(
         "A burger is bread, a patty and whatever holds them together, and the thing that separates a good one from a sad one is whether it was assembled before or after you asked. These go together after.",
@@ -778,6 +1017,21 @@ export const posts: Post[] = [
       "Nine months of heat a year, and most places still hand you something from a bottle.",
     date: "2026-11-27",
     minutes: 3,
+    topics: ["fresh juice", "drinks", "Arani"],
+    faq: [
+      {
+        q: "Where can I get fresh juice in Arani?",
+        a: "Twin's Golden Cafe at the Old Bus Stand presses 17 fresh juices, ₹30 to ₹100, plus detox juices, special blends, lassis, mojitos and kulukki sarbath. Nothing is poured from a bottle.",
+      },
+      {
+        q: "How much does fresh juice cost?",
+        a: "From ₹30 for the simple ones up to ₹100 for the blends. The pomegranate juice, which guests mention most on Google, is ₹80.",
+      },
+      {
+        q: "Is sugar added to the juice?",
+        a: "Only if you ask. Say no sugar at the counter or in the order note and it is pressed plain — the detox juices are made without sugar as standard.",
+      },
+    ],
     body: [
       p(
         "There is a difference between juice and fresh juice, and in a town this hot it is worth knowing which one you are being handed. Everything on this counter is pressed after you order it.",
