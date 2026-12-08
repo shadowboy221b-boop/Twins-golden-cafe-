@@ -28,6 +28,20 @@ export const GOOGLE = {
   count: 42,
   /** the cafe's place on Google Maps, by its place id */
   url: "https://maps.google.com/?cid=10855196564753764769",
+
+  /**
+   * Where "Leave a review" sends somebody.
+   *
+   * This opens the listing, from which writing a review is one more tap. There
+   * is a link that opens the review box itself, and Google gives it to the
+   * owner: Business Profile → Ask for reviews → the short `g.page/r/…/review`
+   * address. Paste that here and the extra tap goes away.
+   *
+   * Review count is the single strongest thing in how Google ranks a cafe on
+   * the map, and asking is the only way it moves — so the ask belongs on the
+   * page and at the end of an order, not in a leaflet nobody reads.
+   */
+  reviewUrl: "https://maps.google.com/?cid=10855196564753764769",
 };
 
 export const REVIEWS: Review[] = [

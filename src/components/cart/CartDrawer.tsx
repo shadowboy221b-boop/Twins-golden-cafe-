@@ -6,6 +6,7 @@ import { itemKey, useCart, type CartLine } from "@/lib/cart";
 import { AddButton, BagIcon } from "@/components/cart/AddButton";
 import { addOns } from "@/data/menu";
 import { CAFE } from "@/data/site";
+import { GOOGLE } from "@/data/reviews";
 import { OFFER, bogoFor, giftProgress, offerEndLabel, offerLive, soleGift } from "@/data/offer";
 import { billFor, type Bill } from "@/lib/bill";
 import { ORDERING, OTP_READY, UPI_READY } from "@/data/ordering";
@@ -2047,6 +2048,18 @@ ${mapLink(pin)}`
                 >
                   <WhatsAppGlyph />
                   WhatsApp didn't open? Tap here
+                </a>
+                {/* The order has just gone through and nothing has gone wrong
+                    yet: this is the friendliest moment the cafe gets, and the
+                    one place a review ask costs nobody anything. Quiet, under
+                    the WhatsApp button, never in its way. */}
+                <a
+                  href={GOOGLE.reviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 text-[0.6rem] font-extrabold uppercase tracking-[0.22em] text-orange-ink hover:text-ink"
+                >
+                  ⭐ Ordered before? Review us on Google
                 </a>
                 <Dialog.Close className="mt-4 text-[0.6rem] font-extrabold uppercase tracking-[0.22em] text-ink/60 hover:text-ink">
                   Done

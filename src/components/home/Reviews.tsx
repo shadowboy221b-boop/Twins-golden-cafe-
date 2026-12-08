@@ -163,6 +163,18 @@ export function Reviews() {
           >
             Read all {GOOGLE.count} on Google
           </a>
+          {/* The ask, where somebody who has just read five good reviews is
+              most likely to add a sixth. Review count is what decides where a
+              cafe sits on the Google map for the town. */}
+          <a
+            href={GOOGLE.reviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="cta"
+            className="inline-flex items-center rounded-full border border-paper/30 px-7 py-3.5 text-[0.65rem] font-extrabold uppercase tracking-[0.22em] text-paper transition-colors duration-300 hover:border-orange hover:text-orange"
+          >
+            Eaten here? Leave a review
+          </a>
           <p className="text-sm text-paper/50">
             Every quote above is from that listing, good months and bad ones alike.
           </p>
