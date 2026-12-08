@@ -13,7 +13,7 @@ import { ORDERING, OTP_READY, UPI_READY } from "@/data/ordering";
 import { confirmOtp, isOtpUnavailable, otpErrorMessage, sendOtp } from "@/lib/otp";
 import { useOpenNow } from "@/components/bits";
 import { pingAdd, pingSent, setSoundOn, soundOn } from "@/lib/sound";
-import { track } from "@/lib/pixel";
+import { track, trackCustom } from "@/lib/pixel";
 import { gaEvent } from "@/lib/ga";
 import { logOrder } from "@/lib/orders-log";
 import upiMark from "@/assets/pay/upi.webp";
@@ -742,6 +742,9 @@ export function CartDrawer() {
    * one. Taking a dish back out takes the gift with it, so nothing can be sent
    * to the kitchen promising something the order no longer qualifies for.
    */
+  /** whether they have tapped through to WhatsApp from the sent screen */
+  const [waOpened, setWaOpened] = useState(false);
+
   const [gift, setGift] = useState<string | null>(null);
   const giftOffered = offerLive() && giftProgress(subtotal).unlocked;
   useEffect(() => {
@@ -997,6 +1000,8 @@ export function CartDrawer() {
 
     const finish = (shared: boolean) => {
       pingSent();
+      // a fresh order: the review ask starts quiet again
+      setWaOpened(false);
       // a copy for the cafe's own records, started and forgotten: the order is
       // already on its way to WhatsApp and must not wait for a database
       logOrder({
@@ -2043,24 +2048,45 @@ ${mapLink(pin)}`
                   href={sent.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => setWaOpened(true)}
                   className="mt-8 flex w-full items-center justify-center gap-3 rounded-full px-6 py-4 text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-white"
                   style={{ background: WHATSAPP_GREEN }}
                 >
                   <WhatsAppGlyph />
                   WhatsApp didn't open? Tap here
                 </a>
-                {/* The order has just gone through and nothing has gone wrong
-                    yet: this is the friendliest moment the cafe gets, and the
-                    one place a review ask costs nobody anything. Quiet, under
-                    the WhatsApp button, never in its way. */}
+                {/* The review ask, as loud as it can be without getting in the
+                    way of the order.
+
+                    It does not open by itself and it does not block anything.
+                    The guest still has to press Send inside WhatsApp for the
+                    cafe to receive the order at all, so anything that pulls
+                    them out of this screen first risks the order rather than
+                    the review. It grows instead: once they have tapped through
+                    to WhatsApp, the ask becomes a full button, because by then
+                    the order is on its way and this is the friendliest moment
+                    the cafe gets. */}
                 <a
                   href={GOOGLE.reviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 text-[0.6rem] font-extrabold uppercase tracking-[0.22em] text-orange-ink hover:text-ink"
+                  onClick={() => trackCustom("ReviewAskClick")}
+                  className={
+                    waOpened
+                      ? "mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-orange px-6 py-4 text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-ink transition-transform duration-300 hover:-translate-y-0.5"
+                      : "mt-4 text-[0.6rem] font-extrabold uppercase tracking-[0.22em] text-orange-ink hover:text-ink"
+                  }
                 >
-                  ⭐ Ordered before? Review us on Google
+                  {waOpened
+                    ? "⭐ Rate us on Google — 30 seconds"
+                    : "⭐ Ordered before? Review us on Google"}
                 </a>
+                {waOpened && (
+                  <p className="mt-2 max-w-xs text-[0.68rem] leading-relaxed text-ink/55">
+                    It is the one thing that helps a small cafe show up ahead of the big names in
+                    Arani.
+                  </p>
+                )}
                 <Dialog.Close className="mt-4 text-[0.6rem] font-extrabold uppercase tracking-[0.22em] text-ink/60 hover:text-ink">
                   Done
                 </Dialog.Close>
