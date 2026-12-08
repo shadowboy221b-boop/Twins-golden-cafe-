@@ -213,9 +213,34 @@ export function SiteFooter() {
 
         {/* ------------------------------------------------------- bottom */}
         <div className="mt-14 flex flex-col gap-4 border-t border-paper/12 pt-7 md:flex-row md:items-center md:justify-between">
-          <p className="text-[0.55rem] font-extrabold uppercase tracking-[0.3em] text-paper/60">
-            © {new Date().getFullYear()} Twin&apos;s Golden Cafe
-          </p>
+          <div>
+            <p className="text-[0.55rem] font-extrabold uppercase tracking-[0.3em] text-paper/60">
+              © {new Date().getFullYear()} Twin&apos;s Golden Cafe · All rights reserved
+            </p>
+            {/* The agency that built it, credited the way a printer signs the
+                back of a menu: quiet, in the small line, and only once on the
+                page. The anchor is the agency's name rather than a phrase
+                like "digital marketing agency in Arani" — a keyword in a link
+                that sits on every page of a client's site is the oldest trick
+                Google knows, and it is the agency that would pay for it. */}
+            <p className="mt-2 text-[0.55rem] font-extrabold uppercase tracking-[0.28em] text-paper/40">
+              Designed &amp; built by{" "}
+              {/* `noopener` and deliberately not `noreferrer`: the first is the
+                  security half, and the second only strips the Referer header,
+                  which would make every visit that arrives this way show up in
+                  the agency's own analytics as "direct" rather than as traffic
+                  from this site. The link is a credit, and a credit nobody can
+                  measure is worth less than one they can. */}
+              <a
+                href="https://psdigitalmarketing.in"
+                target="_blank"
+                rel="noopener"
+                className="text-paper/60 underline-offset-4 transition-colors duration-300 hover:text-orange hover:underline"
+              >
+                PS Digital Marketing
+              </a>
+            </p>
+          </div>
 
           {/* the platforms' own marks, no text — same icons as the contact page */}
           <SocialIcons size="sm" className="gap-3" />
