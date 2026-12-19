@@ -499,9 +499,9 @@ export const posts: Post[] = [
   {
     slug: "party-food-order-arani",
     title: "Ordering food for a crowd in Arani",
-    seoTitle: "Party and group food orders in Arani",
+    seoTitle: "Party food & catering in Arani",
     description:
-      "Ordering food for a party or an office in Arani: family combos from ₹599, how much to order per head, and how to get it there warm.",
+      "Party food and catering in Arani — bulk orders of chicken, pizza, momos and juice from Twin's Golden Cafe. Combos to ₹899, a day's notice for twenty or more.",
     standfirst:
       "Eight people, one order, and the arithmetic nobody wants to do standing at a counter.",
     date: "2026-11-06",
@@ -623,7 +623,7 @@ export const posts: Post[] = [
   {
     slug: "veg-hotel-in-arani",
     title: "Looking for a veg hotel in Arani: the honest answer",
-    seoTitle: "Veg hotel in Arani, the honest answer",
+    seoTitle: "Best veg hotel in Arani? Honestly",
     description:
       "Looking for a veg hotel in Arani? Twin's Golden Cafe is not pure veg — but 172 of its 259 dishes are. What that means at the counter, and what to ask.",
     standfirst:
@@ -768,7 +768,7 @@ export const posts: Post[] = [
   {
     slug: "non-veg-hotel-in-arani",
     title: "Looking for a non-veg hotel in Arani: what is actually on the board",
-    seoTitle: "Non-veg hotel in Arani, what is on",
+    seoTitle: "Best non-veg hotel in Arani?",
     description:
       "Looking for a non-veg hotel in Arani? Eighty-seven chicken dishes at Twin's Golden Cafe — fried, Korean, momos, burgers, pizza — and what each costs.",
     standfirst:
@@ -1062,6 +1062,90 @@ export const posts: Post[] = [
       h2("Where"),
       p(
         `${CAFE.shortAddress}, open ${CAFE.hoursShort} every day. Juice is the one thing better had standing at the counter than delivered, but if you are ordering food anyway, add one — the ₹${ORDERING.deliveryFee} ride costs the same either way.`,
+      ),
+    ],
+  },
+  {
+    slug: "best-restaurant-in-arani",
+    title: "The best restaurant in Arani: how to actually pick one",
+    seoTitle: "Best restaurant in Arani, honestly",
+    description:
+      "Best restaurant in Arani? There is no single answer — there is a right answer per meal. What to judge, which Arani food shop does what, and where we fit.",
+    standfirst:
+      "Nobody can tell you the best restaurant in a town. They can tell you what to look at before you sit down.",
+    date: "2026-12-19",
+    minutes: 5,
+    topics: ["best restaurant", "Arani", "where to eat"],
+    faq: [
+      {
+        q: "Which is the best restaurant in Arani?",
+        a: "It depends on the meal. For biryani, the biryani shops near the bus stand. For a full South Indian meal, the mess and tiffin places. For cafe food — burgers, pizza, momos, fried chicken, juice, kunafa — Twin's Golden Cafe at the Old Bus Stand has the longest board in the town, 259 dishes of which 172 are vegetarian.",
+      },
+      {
+        q: "What is the best hotel in Arani for a family?",
+        a: "Look for three things: somewhere to actually sit, a vegetarian list long enough that nobody is left ordering a side, and hours that cover a late evening. Twin's Golden Cafe is a sit-down cafe with 172 vegetarian dishes, open daily 9 AM to 10:30 PM.",
+      },
+      {
+        q: "How do I judge a food shop in Arani before ordering?",
+        a: "Is it cooked after you order it, or kept warm under a lamp? Are the prices printed where you can see them? Can you see the kitchen? Does the place still look like this at 9 PM? Four questions, and they sort most of the town in a minute.",
+      },
+    ],
+    body: [
+      p(
+        "Somebody asks this every week, and the honest answer is that it is the wrong question. Arani is not a town with one best restaurant. It is a town with a biryani answer, a tiffin answer, a bakery answer and a cafe answer, and the right one changes with what you are hungry for and what time it is.",
+      ),
+      p(
+        "What can be answered is how to tell a good one from a bad one before you have sat down and ordered. Four things do most of the work.",
+      ),
+
+      h2("Is it cooked after you order it?"),
+      p(
+        "The single biggest difference between two food shops in Arani at the same price. A tray of fried chicken made at six and sold at nine is a different thing from the same chicken fried when you ask. You can usually tell by the wait: if it comes over the counter immediately, it was already made.",
+      ),
+      p(
+        "This is why a good kitchen is sometimes slower, and why being told a wings order will take fifteen minutes is a better sign than being handed it in two.",
+      ),
+
+      h2("Are the prices where you can see them?"),
+      p(
+        "A board with prices on it, or a menu card with prices on it — not a place where you ask and are told. It sounds small and it is not: it is the clearest signal of whether the shop expects you back.",
+      ),
+
+      h2("Can you see where the food is made?"),
+      p(
+        "Arani has plenty of counters where the cooking happens in the open and plenty where it does not. Neither is automatically better, but a kitchen the owner is happy for you to look at is a kitchen somebody is watching.",
+      ),
+
+      h2("Does it still look like this late?"),
+      p(
+        "Most of Arani's food closes earlier than people expect. A place that is as clean, as staffed and as fully stocked at nine as it was at noon is run by somebody who means it. A good deal of the town is not, which is why where to eat at ten at night has far fewer answers than where to eat at lunch.",
+      ),
+
+      h2("What Arani is actually good at"),
+      list([
+        "Biryani — the biryani shops around the bus stand, and this is not a close contest",
+        "A full meal — the mess and tiffin places, which open earlier than anything else",
+        "Bakery and evening snacks — the bakeries along the main road",
+        "Cafe food — burgers, pizza, momos, fried chicken, sandwiches, waffles, kunafa, pressed juice",
+      ]),
+      p(
+        "The last one is new. Five years ago Arani had almost none of it, and most of the special food the town is now known for outside it — Korean fried chicken, kunafa, momos — was not sold here at all.",
+      ),
+
+      h2("Where we fit, and where we do not"),
+      p(
+        "Twin's Golden Cafe is the cafe answer. 259 dishes, 172 of them vegetarian, cooked after the order comes in, prices printed on the board, and somewhere to sit while it is made. For a family that needs a long vegetarian list and a late evening, that is a good night out.",
+      ),
+      p(
+        "It is not the biryani answer and it is not the tiffin answer, and on the night you want either of those, somewhere else in Arani will do it better. We would rather say so than pretend otherwise — a place that claims to be best at everything is usually telling you it has not thought about it.",
+      ),
+      quote(
+        "The best restaurant in Arani is the one that matches tonight. Ours is good at one kind of tonight.",
+      ),
+
+      h2("If you want to decide for yourself"),
+      p(
+        "The whole board is on this website with every price on it, so you can judge before you travel — and the counter is at the Old Bus Stand if you would rather look first.",
       ),
     ],
   },

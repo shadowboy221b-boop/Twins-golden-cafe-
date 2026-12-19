@@ -58,6 +58,7 @@ const PHRASES: Phrase[] = [
 
   // what somebody was trying to do. "non-veg hotel" is written before
   // "veg hotel" because the second is spelled inside the first.
+  { text: "best restaurant", to: "/blog/best-restaurant-in-arani" },
   { text: "order food online", to: "/blog/order-food-online-in-arani" },
   { text: "vegetarian food", to: "/blog/vegetarian-food-in-arani" },
   { text: "non-veg hotel", to: "/blog/non-veg-hotel-in-arani" },
@@ -65,6 +66,8 @@ const PHRASES: Phrase[] = [
   { text: "party orders", to: "/blog/party-food-order-arani" },
   { text: "what to order", to: "/blog/what-to-order-first-time" },
   { text: "famous food", to: "/blog/famous-food-in-arani" },
+  { text: "food shop", to: "/blog/best-restaurant-in-arani" },
+  { text: "where to eat", to: "/blog/best-restaurant-in-arani" },
   { text: "veg hotel", to: "/blog/veg-hotel-in-arani" },
   { text: "vegetarian", to: "/blog/vegetarian-food-in-arani" },
   { text: "delivers", to: "/blog/delivery-in-arani" },

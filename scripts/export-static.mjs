@@ -36,6 +36,8 @@ const CLIENT_DIR = join(ROOT, ".output/public");
 const OUT = join(ROOT, "dist-static");
 const PORT = Number(process.env.EXPORT_PORT ?? 4790);
 const ORIGIN = `http://127.0.0.1:${PORT}`;
+/** where the exported pages will actually live, for the sitemap */
+const SITE = "https://twinsgoldencafe.com";
 
 const exists = (p) =>
   stat(p).then(
@@ -145,21 +147,46 @@ async function main() {
       await cp(join(ROOT, "public/.htaccess"), join(OUT, ".htaccess"));
     }
 
-    // The sitemap's dates are stamped here rather than typed into the file:
-    // hand-written, they said September while the pages had changed a dozen
-    // times since, and a crawler reading a date that never moves has no
-    // reason to come back. The date of the commit being deployed is the
-    // honest answer — that is when these pages last changed.
-    const sitemap = join(OUT, "sitemap.xml");
-    if (await exists(sitemap)) {
-      const day = commitDay();
-      const xml = (await readFile(sitemap, "utf8")).replace(
-        /<lastmod>[^<]*<\/lastmod>/g,
-        `<lastmod>${day}</lastmod>`,
-      );
-      await writeFile(sitemap, xml);
-      console.log(`  sitemap    → lastmod ${day}`);
-    }
+    // The sitemap is written from the pages that were just exported, not
+    // copied from a file somebody has to remember to edit.
+    //
+    // It used to be hand-maintained in public/, and it went wrong in both of
+    // the ways a hand-maintained sitemap goes wrong: the dates said September
+    // while the pages had changed a dozen times since, and a new post was
+    // published without being added, so the one page written that week was
+    // the one page Google was not told about. The crawl above already knows
+    // every address that exists; this just writes them down.
+    const day = commitDay();
+    const weight = (path) => {
+      if (path === "/") return ["weekly", "1.0"];
+      if (path === "/menu") return ["weekly", "0.9"];
+      if (path === "/combos" || path === "/korean-fried-chicken") return ["weekly", "0.8"];
+      if (path === "/contact" || path === "/blog") return ["monthly", "0.7"];
+      return ["monthly", "0.6"];
+    };
+    // the staff office is reached by typing the address and is deliberately
+    // not advertised, so it is crawled and exported but not listed
+    const listed = written.filter((path) => path !== "/staff").sort();
+    const xml = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...listed.map((path) => {
+        const [freq, pri] = weight(path);
+        const loc = path === "/" ? `${SITE}/` : `${SITE}${path}`;
+        return [
+          "  <url>",
+          `    <loc>${loc}</loc>`,
+          `    <lastmod>${day}</lastmod>`,
+          `    <changefreq>${freq}</changefreq>`,
+          `    <priority>${pri}</priority>`,
+          "  </url>",
+        ].join("\n");
+      }),
+      "</urlset>",
+      "",
+    ].join("\n");
+    await writeFile(join(OUT, "sitemap.xml"), xml);
+    console.log(`  sitemap    → ${listed.length} pages, lastmod ${day}`);
 
     console.log(`\n✔ Exported ${written.length} pages to dist-static/`);
     for (const p of written) console.log(`  ${p.padEnd(10)} → ${fileFor(p).slice(OUT.length + 1)}`);
