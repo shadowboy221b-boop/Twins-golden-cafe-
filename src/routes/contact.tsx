@@ -419,7 +419,7 @@ function MapEmbed() {
       ) : (
         <div
           aria-hidden
-          className="grid size-full place-items-center bg-ink/5 text-[0.6rem] font-extrabold uppercase tracking-[0.22em] text-ink/45"
+          className="grid size-full place-items-center bg-ink/5 text-[0.6rem] font-extrabold uppercase tracking-[0.22em] text-ink/60"
         >
           Loading map…
         </div>

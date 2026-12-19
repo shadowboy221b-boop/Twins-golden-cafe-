@@ -26,7 +26,7 @@ export function FromTheKitchen() {
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-ink/10 pb-6">
           <div>
             <MaskReveal>
-              <p className="eyebrow text-ink/45">Written at the counter</p>
+              <p className="eyebrow text-ink/60">Written at the counter</p>
             </MaskReveal>
             <h2 className="mt-3 font-display text-3xl font-black uppercase leading-[0.95] tracking-[-0.03em] text-ink md:text-4xl">
               <MaskReveal delay={0.06}>FROM THE</MaskReveal>

@@ -359,7 +359,7 @@ function FreeDeliveryStrip({ bill }: { bill: Bill }) {
               transition={{ type: "spring", stiffness: 140, damping: 24 }}
             />
           </div>
-          <p className="mt-1.5 text-[0.62rem] leading-relaxed text-ink/45">
+          <p className="mt-1.5 text-[0.62rem] leading-relaxed text-ink/60">
             Free on anything over {money(CAFE.freeDeliveryOver)}, and free anywhere inside{" "}
             {CAFE.freeDeliveryKm} km whatever it costs.
           </p>
@@ -594,7 +594,7 @@ function Field({
       <label htmlFor={id} className={`mb-1.5 block ${LABEL}`}>
         {label}
         {optional && (
-          <span className="ml-1.5 normal-case tracking-normal text-ink/45">optional</span>
+          <span className="ml-1.5 normal-case tracking-normal text-ink/60">optional</span>
         )}
       </label>
       {children}
@@ -1708,7 +1708,7 @@ ${mapLink(pin)}`
                   </button>
 
                   {/* the cafe keeps a copy of the order now, so it says so */}
-                  <p className="mt-4 text-center text-[0.68rem] leading-relaxed text-ink/45">
+                  <p className="mt-4 text-center text-[0.68rem] leading-relaxed text-ink/60">
                     Your name, number and order are kept by the cafe to cook, pack and deliver it,
                     and to recognise you next time. Nothing is shared with anyone else.
                   </p>
@@ -1863,7 +1863,7 @@ ${mapLink(pin)}`
                   <div className="mt-6 text-left">
                     <p className={`mb-1.5 ${LABEL}`}>
                       Payment screenshot
-                      <span className="ml-1.5 normal-case tracking-normal text-ink/45">
+                      <span className="ml-1.5 normal-case tracking-normal text-ink/60">
                         optional
                       </span>
                     </p>

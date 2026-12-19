@@ -503,7 +503,7 @@ function Category({
                   // sold by the piece: the sizes go on their own line below,
                   // because three or five of them will not sit beside a name
                   // on a phone
-                  <span className="shrink-0 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-ink/45">
+                  <span className="shrink-0 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-ink/60">
                     {it.sizes.length} sizes
                   </span>
                 ) : it.altPrice != null && priceColumns ? (

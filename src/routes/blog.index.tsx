@@ -87,7 +87,7 @@ function BlogIndex() {
                 className="group h-full rounded-2xl border border-ink/10 bg-paper-warm transition-colors duration-300 hover:border-orange"
               >
                 <Link to="/blog/$slug" params={{ slug: post.slug }} className="block h-full p-6">
-                  <p className="text-[0.55rem] font-extrabold uppercase tracking-[0.22em] text-ink/45">
+                  <p className="text-[0.55rem] font-extrabold uppercase tracking-[0.22em] text-ink/60">
                     {readable(post.date)} · {post.minutes} min read
                   </p>
                   <h2 className="mt-3 font-display text-xl font-extrabold uppercase leading-tight tracking-[-0.02em] text-ink md:text-2xl">

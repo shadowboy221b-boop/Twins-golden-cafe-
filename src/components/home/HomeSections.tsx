@@ -279,7 +279,7 @@ export function CategoriesPreview() {
                   <span className="block text-[0.6rem] font-extrabold uppercase tracking-[0.22em] text-ink/65">
                     {r.dishes} dishes · from ₹{r.from}
                   </span>
-                  <span className="mt-1 block text-[0.55rem] font-extrabold uppercase tracking-[0.22em] text-ink/45">
+                  <span className="mt-1 block text-[0.55rem] font-extrabold uppercase tracking-[0.22em] text-ink/60">
                     {r.tagline}
                   </span>
                 </span>

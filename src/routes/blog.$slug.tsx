@@ -230,7 +230,7 @@ function PostPage() {
 
             {post.faq && post.faq.length > 0 && (
               <section className="mt-12 border-t border-ink/10 pt-8">
-                <p className="text-[0.55rem] font-extrabold uppercase tracking-[0.24em] text-ink/45">
+                <p className="text-[0.55rem] font-extrabold uppercase tracking-[0.24em] text-ink/60">
                   Asked at the counter
                 </p>
                 <dl className="mt-5 divide-y divide-ink/8">
@@ -267,7 +267,7 @@ function PostPage() {
 
         {others.length > 0 && (
           <Section tone="warm">
-            <p className="text-[0.55rem] font-extrabold uppercase tracking-[0.24em] text-ink/45">
+            <p className="text-[0.55rem] font-extrabold uppercase tracking-[0.24em] text-ink/60">
               More from the kitchen
             </p>
             <ul className="mt-5 grid gap-4 md:grid-cols-2">
