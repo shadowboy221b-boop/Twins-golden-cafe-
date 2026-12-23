@@ -1149,6 +1149,441 @@ export const posts: Post[] = [
       ),
     ],
   },
+  {
+    slug: "waffles-in-arani",
+    title: "Waffles in Arani: nineteen of them, pressed to order",
+    seoTitle: "Waffles in Arani, ₹89 to ₹149",
+    description:
+      "Where to get waffles in Arani — nineteen at Twin's Golden Cafe, Old Bus Stand, ₹89 to ₹149. All nineteen vegetarian, pressed after you order. Open 9 AM to 10:30 PM.",
+    standfirst: "Nineteen is more than most cities manage. Here is how to read the board.",
+    date: "2026-12-23",
+    minutes: 4,
+    topics: ["waffles", "dessert", "Arani"],
+    faq: [
+      {
+        q: "Where can I get waffles in Arani?",
+        a: "Twin's Golden Cafe at the Old Bus Stand has nineteen on the board, ₹89 to ₹149, pressed on the iron after you order rather than kept warm.",
+      },
+      {
+        q: "How much does a waffle cost in Arani?",
+        a: "₹89 for butter honey, ₹99 to ₹129 for the chocolate ones, and ₹149 at the top for the dry fruit and the five ice-cream waffles.",
+      },
+      {
+        q: "Are the waffles vegetarian?",
+        a: "All nineteen are. There is no egg-wash or gelatin anywhere on the waffle board.",
+      },
+    ],
+    body: [
+      p(
+        "A waffle is a batter, an iron and ninety seconds. What separates one worth ₹149 from one worth nothing is whether it was pressed when you asked for it or an hour earlier and left under a lamp — because a waffle goes soft faster than almost anything else a kitchen makes.",
+      ),
+      p(
+        "There are nineteen on the board here, which is a strange number for a town this size, and it is worth knowing how they divide before you stand in front of the list.",
+      ),
+
+      h2("The four that are really just a good waffle"),
+      list([
+        "Butter Honey — ₹89",
+        "Milk Choco Waffles — ₹99",
+        "Red Velvet Waffle — ₹99",
+        "Double Chocolate — ₹99",
+      ]),
+      p(
+        "Start here if you have not had one before. Butter honey at ₹89 is the plainest thing on the board and the only honest test of the batter — nothing poured over it to hide behind.",
+      ),
+
+      h2("The chocolate ladder"),
+      list([
+        "Triple Chocolate — ₹119",
+        "Brownie Overloaded — ₹119",
+        "Kitkat Magic — ₹119",
+        "Oreo Blast — ₹129",
+        "Nutella Hazelnut — ₹129",
+        "Belgium Chocolate Waffle — ₹129",
+        "Nutella Oreo — ₹139",
+        "Nutella Kitkat — ₹149",
+      ]),
+      p(
+        "Each step up the ladder is a different chocolate rather than more of the same one. Belgium at ₹129 is the darkest; Kitkat Magic is the one children ask for by name.",
+      ),
+
+      h2("The biscuit ones"),
+      list([
+        "Lotus Bissoff Waffle — ₹139",
+        "Bissoff and White Chocolate — ₹149",
+        "Dry Fruit — ₹149",
+      ]),
+      p(
+        "Biscoff is caramel and cinnamon rather than cocoa, so it is the one to order if chocolate is not what you came for.",
+      ),
+
+      h2("The five that are not really waffles"),
+      list([
+        "Choco Ice-Wich — ₹149",
+        "Butterscotch Ice-Wich — ₹149",
+        "Vanilla Ice-Wich — ₹149",
+        "Coffee Ice-Wich — ₹149",
+      ]),
+      p(
+        "An Ice-Wich is a scoop pressed between two halves of a hot waffle — closer to an ice cream sandwich than to a dessert you eat with a fork. They are the most ordered thing on the board in April and the least in December, which tells you exactly what they are for.",
+      ),
+
+      h2("Vegetarian, all of them"),
+      p(
+        "Every one of the nineteen is vegetarian. That is worth saying plainly because a waffle batter is one of the places egg usually turns up without being mentioned.",
+      ),
+
+      h2("Eating one somewhere else"),
+      p(
+        `A waffle is the worst thing on a 259-dish board to send across town — it is crisp for about four minutes. Delivery across ${CAFE.deliveryTown} is ₹${ORDERING.deliveryFee}, and it will still taste good, but it will not be the same thing. ${CAFE.shortAddress} is where it is at its best, straight off the iron.`,
+      ),
+      p(`Open ${CAFE.hoursShort} every day. Ring ${CAFE.phone} if you want one waiting.`),
+    ],
+  },
+  {
+    slug: "milkshakes-in-arani",
+    title: "Milkshakes in Arani: fifteen, and almost all one price",
+    seoTitle: "Milkshakes in Arani, ₹119 to ₹139",
+    description:
+      "Fifteen milkshakes at Twin's Golden Cafe, Old Bus Stand, Arani — ₹119 to ₹139, thirteen of them at the same ₹139. All vegetarian, blended to order. Open 9 AM to 10:30 PM.",
+    standfirst: "When thirteen of fifteen cost the same, price stops being the question.",
+    date: "2026-12-23",
+    minutes: 3,
+    topics: ["milkshake", "drinks", "Arani"],
+    faq: [
+      {
+        q: "Where can I get a milkshake in Arani?",
+        a: "Twin's Golden Cafe at the Old Bus Stand blends fifteen, ₹119 to ₹139, made when you order rather than poured from a jug.",
+      },
+      {
+        q: "How much is a milkshake in Arani?",
+        a: "₹119 for vanilla, ₹129 for strawberry, and ₹139 for the other thirteen — including Oreo, Kit Kat, brownie and cold coffee.",
+      },
+      {
+        q: "Is cold coffee on the milkshake list?",
+        a: "Yes, at ₹139, the same as the rest. It is blended cold rather than brewed hot and chilled.",
+      },
+    ],
+    body: [
+      p(
+        "There is a thing most places do with milkshakes that nobody admits to: they blend a batch in the morning and pour from it all day. You can tell within one sip, because a shake that has been standing separates and goes thin at the top.",
+      ),
+      p(
+        "Fifteen on the board here, blended per glass. The useful fact about them is the pricing: vanilla is ₹119, strawberry is ₹129, and every other one is ₹139. Which means the only question worth asking is what you feel like, not what you can afford.",
+      ),
+
+      h2("The whole list"),
+      list([
+        "Vanilla Milkshake — ₹119",
+        "Strawberry Milkshake — ₹129",
+        "Pistachio Milkshake — ₹139",
+        "Chocolate Milkshake — ₹139",
+        "Mango Mad Milkshake — ₹139",
+        "Butterscotch Milkshake — ₹139",
+        "Caramel Milkshake — ₹139",
+        "Blueberry Delight Milkshake — ₹139",
+        "Oreo Milkshake — ₹139",
+        "Kit Kat Milkshake — ₹139",
+        "Brownie Milkshake — ₹139",
+        "Beligian Choco Milkshake — ₹139",
+        "Black Curranto Milkshake — ₹139",
+        "Oreo Blast Brownie Milkshake — ₹139",
+        "Cold Coffee — ₹139",
+      ]),
+
+      h2("Which one, honestly"),
+      p(
+        "Oreo is the one that outsells the rest and it is not close. Brownie is the heaviest — order it instead of a dessert, not alongside one. Mango Mad is seasonal in flavour even if it is on the board all year, and it is the only one on the list that tastes like Tamil Nadu rather than like a chain.",
+      ),
+      p(
+        "Vanilla at ₹119 is the cheapest and the hardest to get right, which is why it is a fair test of a counter.",
+      ),
+
+      h2("All fifteen are vegetarian"),
+      p(
+        "Milk, ice cream, flavour. No gelatin in any of them, which is not true of every shake sold under the same names elsewhere.",
+      ),
+
+      h2("Taking one away"),
+      p(
+        `A shake travels better than almost anything fried, so this is one of the few things worth ordering to the house. Delivery across ${CAFE.deliveryTown} is ₹${ORDERING.deliveryFee}. Order two or three at once and the delivery stops mattering.`,
+      ),
+      p(`Open ${CAFE.hoursShort}. ${CAFE.shortAddress}, or ring ${CAFE.phone}.`),
+    ],
+  },
+  {
+    slug: "falooda-in-arani",
+    title: "Falooda in Arani: twelve, nine of them at one price",
+    seoTitle: "Falooda in Arani, ₹119 flat",
+    description:
+      "Twelve faloodas at Twin's Golden Cafe, Old Bus Stand, Arani — nine at a flat ₹119 and three premium at ₹149. All vegetarian, layered to order. Open 9 AM to 10:30 PM.",
+    standfirst: "A flat price across nine flavours, which is either confidence or laziness. Here it is the first.",
+    date: "2026-12-23",
+    minutes: 3,
+    topics: ["falooda", "dessert", "Arani"],
+    faq: [
+      {
+        q: "Where can I get falooda in Arani?",
+        a: "Twin's Golden Cafe at the Old Bus Stand layers twelve kinds — nine at ₹119 and three premium at ₹149 — built in the glass when you order.",
+      },
+      {
+        q: "How much does falooda cost in Arani?",
+        a: "₹119 for nine of the twelve, including royal, mango, kesar pista and butterscotch. The malai, rabdi and dry fruit ones are ₹149.",
+      },
+      {
+        q: "What is in a falooda?",
+        a: "Rose syrup or the flavour you picked, soaked basil seeds, vermicelli, chilled milk and a scoop on top. It is a drink and a dessert at the same time, and it is eaten with a spoon and a straw.",
+      },
+    ],
+    body: [
+      p(
+        "Falooda is the one dessert on the board that nobody has to explain in Tamil Nadu, and the one most easily cheated: skip the soaking, skip the vermicelli, pour syrup over cold milk, call it a falooda. It takes about forty seconds and it is not the thing.",
+      ),
+      p(
+        "Twelve here. Nine of them cost the same ₹119, which is the useful part — there is no cheap one and no dear one among those nine, so the choice is only about what you want.",
+      ),
+
+      h2("The nine at ₹119"),
+      list([
+        "Royal Falooda",
+        "Vannilla Cashew Falooda",
+        "Strawberry Falooda",
+        "Mix Icecream Falooda",
+        "Mango Falooda",
+        "Choco Cream Falooda",
+        "Kesar Pista Falooda",
+        "Blackcurrant Falooda",
+        "Butterscotch Falooda",
+      ]),
+      p(
+        "Royal is the standard and the one to order first. Kesar pista is the one that tastes most like the thing your grandmother would recognise. Choco cream is the one children pick, and it is the furthest from a falooda on the list.",
+      ),
+
+      h2("The premium three at ₹149"),
+      list([
+        "Malai Falooda — ₹149",
+        "Rabdi Falooda — ₹149",
+        "Dry Fruit Falooda — ₹149",
+      ]),
+      p(
+        "Thirty rupees buys a thicker base — reduced milk rather than plain — and these three eat more like a dessert and less like a drink. Rabdi is the heaviest thing in the glass on the whole board.",
+      ),
+
+      h2("All twelve are vegetarian"),
+      p("Nothing in a falooda here needs a warning. Milk, ice cream, seeds, syrup, nuts."),
+
+      h2("Ordering it to the house"),
+      p(
+        `Falooda is layered in the glass and it does not want to be carried far — the layers go to one thing on the way. ${CAFE.deliveryTown} delivery is ₹${ORDERING.deliveryFee} and it is still good, but it arrives as a mixed drink rather than as the layers it left as.`,
+      ),
+      p(
+        `Open ${CAFE.hoursShort}, every day, at ${CAFE.shortAddress}. ${CAFE.phone} if you want to ask what is best today.`,
+      ),
+    ],
+  },
+  {
+    slug: "sandwiches-in-arani",
+    title: "Sandwiches in Arani: twelve off the grill, from ₹79",
+    seoTitle: "Sandwiches in Arani, from ₹79",
+    description:
+      "Twelve grilled sandwiches at Twin's Golden Cafe, Old Bus Stand, Arani — nine savoury from ₹79 and three sweet to ₹169. Nine of the twelve vegetarian. Open 9 AM to 10:30 PM.",
+    standfirst: "Pressed, not assembled. The difference is about four minutes and the whole point.",
+    date: "2026-12-23",
+    minutes: 4,
+    topics: ["sandwich", "snacks", "Arani"],
+    faq: [
+      {
+        q: "Where can I get a grilled sandwich in Arani?",
+        a: "Twin's Golden Cafe at the Old Bus Stand grills twelve — nine savoury from ₹79 to ₹149 and three sweet from ₹129 to ₹169 — pressed on the grill after you order.",
+      },
+      {
+        q: "Are there vegetarian sandwiches?",
+        a: "Nine of the twelve are vegetarian, including all three sweet ones. The crispy veg at ₹79 is the cheapest, and the paneer, mushroom and mint ones are ₹119 each.",
+      },
+      {
+        q: "How much is a sandwich in Arani?",
+        a: "₹79 for the crispy veg, ₹99 for chicken grill, ₹119 for the paneer and mushroom ones, ₹139 for mutton patty and ₹149 for fish fillet.",
+      },
+    ],
+    body: [
+      p(
+        "A sandwich is the fastest hot thing a kitchen can make and the easiest to serve badly. Two slices, a filling, and either it goes under the grill or it does not. One comes out with the bread crisp and the inside melted; the other is lunch handed to you cold in a paper napkin.",
+      ),
+      p("All twelve here go under the grill. None of them is assembled and wrapped."),
+
+      h2("The savoury nine"),
+      list([
+        "Crispy Veg Sandwich — ₹79",
+        "Spicy Corn Sandwich — ₹89",
+        "Chicken Grill Sandwich — ₹99",
+        "Peri Peri Panner Sandwich — ₹119",
+        "Tandoori Mushroom Sandwich — ₹119",
+        "Veg Pinky Sandwich — ₹119",
+        "Mint Veg Sandwich — ₹119",
+        "Mutton Patty Sandwich — ₹139",
+        "Fish Fillet Grill Sandwich — ₹149",
+      ]),
+      p(
+        "Six of those nine are vegetarian. The four at ₹119 are where the board gets interesting — peri peri paneer is the hot one, tandoori mushroom is the one people are surprised by, and mint veg is the only cold-tasting thing on a grilled list.",
+      ),
+      p(
+        "Fish fillet at ₹149 is the most expensive sandwich and the least ordered, which is usually a sign that a town has not tried it rather than that it is not good.",
+      ),
+
+      h2("The sweet three"),
+      list([
+        "Chocolate Grill Sandwich — ₹129",
+        "Nutella Sandwich — ₹149",
+        "Lotus Biscoff Sandwich — ₹169",
+      ]),
+      p(
+        "A grilled sandwich with chocolate inside is a dessert that arrives in four minutes, which makes it the fastest sweet thing on a board that also runs to nineteen waffles and twelve faloodas. The Biscoff one at ₹169 is the most expensive sandwich of the twelve and the one worth the money.",
+      ),
+
+      h2("What to order with it"),
+      p(
+        "A sandwich on its own is a snack rather than a meal. Loaded fries alongside turns it into one, and so does any of the fifteen shakes — the chocolate sandwich with a cold coffee is the order the counter sees most after four in the afternoon.",
+      ),
+
+      h2("Sending one out"),
+      p(
+        `Grilled bread holds up better than fried food does, so a sandwich is a reasonable thing to order to the house. Delivery across ${CAFE.deliveryTown} is ₹${ORDERING.deliveryFee}.`,
+      ),
+      p(`Open ${CAFE.hoursShort} at ${CAFE.shortAddress}. ${CAFE.phone} to order ahead.`),
+    ],
+  },
+  {
+    slug: "pasta-in-arani",
+    title: "Pasta in Arani: seven, red, white and schezwan",
+    seoTitle: "Pasta in Arani, ₹99 to ₹149",
+    description:
+      "Seven pastas at Twin's Golden Cafe, Old Bus Stand, Arani — red, white and schezwan sauce, ₹99 to ₹149, six of the seven vegetarian. Cooked to order. Open 9 AM to 10:30 PM.",
+    standfirst: "Three sauces, seven plates, and one of them is not pretending to be Italian.",
+    date: "2026-12-23",
+    minutes: 3,
+    topics: ["pasta", "vegetarian food", "Arani"],
+    faq: [
+      {
+        q: "Where can I get pasta in Arani?",
+        a: "Twin's Golden Cafe at the Old Bus Stand does seven — red sauce, white sauce and schezwan — from ₹99 to ₹149, cooked after you order.",
+      },
+      {
+        q: "Is there vegetarian pasta in Arani?",
+        a: "Six of the seven are vegetarian. Only the chicken pasta at ₹139 is not, so the red, white, schezwan, corn, paneer and cheese-loaded ones are all veg.",
+      },
+      {
+        q: "How much does pasta cost in Arani?",
+        a: "₹99 for the red sauce, ₹109 for white and schezwan, ₹119 for corn, ₹129 for paneer, ₹139 for chicken and ₹149 for the cheese-loaded one.",
+      },
+    ],
+    body: [
+      p(
+        "Pasta in a small town is usually one sauce wearing different hats. Seven names on the board, one pot of red sauce behind it, and whatever is stirred in at the end becomes the dish.",
+      ),
+      p("There are three sauces here, which is the only number that matters."),
+
+      h2("The seven"),
+      list([
+        "Red Sauce Pasta — ₹99",
+        "White Sauce Pasta — ₹109",
+        "Schezwan Pasta — ₹109",
+        "Corn Pasta — ₹119",
+        "Paneer Pasta — ₹129",
+        "Chicken Pasta — ₹139",
+        "Cheese Loaded Pasta — ₹149",
+      ]),
+
+      h2("Which sauce"),
+      p(
+        "Red is tomato and herbs and it is the plate to judge the kitchen on, because there is nothing in it to hide behind. White is cream and it is the heaviest of the three. Schezwan is the one that is not pretending to be Italian at all — it is a Tamil Nadu plate and it is the one most people here actually want.",
+      ),
+      p(
+        "Corn, paneer, chicken and cheese-loaded are each built on one of those three, so decide the sauce first and the topping second.",
+      ),
+
+      h2("Six of seven are vegetarian"),
+      p(
+        "Only the chicken pasta at ₹139 is not. For a board of 259 dishes with 172 vegetarian, pasta is one of the sections where that ratio holds up rather than collapsing.",
+      ),
+
+      h2("It travels"),
+      p(
+        `Pasta is one of the better things to send out — it does not go soggy the way fried food does, and it is still hot after a ride across town. Delivery across ${CAFE.deliveryTown} is ₹${ORDERING.deliveryFee}.`,
+      ),
+      p(
+        `Open ${CAFE.hoursShort} at ${CAFE.shortAddress}, or ring ${CAFE.phone} and it will be on the pan by the time you arrive.`,
+      ),
+    ],
+  },
+  {
+    slug: "family-dinner-in-arani",
+    title: "Taking the family out to eat in Arani",
+    seoTitle: "Best place for family dinner in Arani",
+    description:
+      "Where to take the family to eat in Arani — Twin's Golden Cafe at the Old Bus Stand, 259 dishes with 172 vegetarian, family trays at ₹599 and ₹899. Open 9 AM to 10:30 PM.",
+    standfirst: "Four people, four different ideas of dinner, one table. The honest way to solve it.",
+    date: "2026-12-23",
+    minutes: 5,
+    topics: ["family", "best restaurant", "Arani"],
+    faq: [
+      {
+        q: "Where can I take my family to eat in Arani?",
+        a: "Twin's Golden Cafe at the Old Bus Stand runs 34 counters and 259 dishes, 172 of them vegetarian, so a table with different tastes can all order from one board. Family trays are ₹599 and ₹899.",
+      },
+      {
+        q: "How much does dinner for four cost in Arani?",
+        a: "The ₹899 Family Combo 2 feeds four comfortably. Ordering separately, four mains and four drinks comes to roughly ₹700 to ₹1,000 depending on what is picked.",
+      },
+      {
+        q: "Is there enough vegetarian food for a mixed family?",
+        a: "172 of the 259 dishes are vegetarian — including every one of the nineteen waffles, fifteen shakes and twelve faloodas — so a vegetarian at the table is not reduced to two choices.",
+      },
+    ],
+    body: [
+      p(
+        "The problem with taking a family out in a small town is never the food. It is that one person wants biryani, one wants something fried, one will not eat meat, and the youngest will eat nothing that is not sweet. Most places solve three of those four.",
+      ),
+
+      h2("Why a long board helps"),
+      p(
+        "259 dishes across 34 counters sounds like showing off, and in most places it is. Here it does one useful thing: everybody at a table of four or six orders what they actually wanted, off the same list, and it arrives together.",
+      ),
+      p(
+        "172 of those 259 are vegetarian. That matters at a family table more than anywhere else, because the vegetarian is usually the person handed a menu with two things on it.",
+      ),
+
+      h2("The trays, if you would rather not decide"),
+      list([
+        "Snack Combo — ₹169",
+        "Burger Combo — ₹219",
+        "Wrap Combo — ₹219",
+        "Chicken Lover Combo — ₹229",
+        "Wings Combo — ₹239",
+        "Premium Burger Combo — ₹249",
+        "Family Combo 1 — ₹599",
+        "Family Combo 2 — ₹899",
+      ]),
+      p(
+        "The two family trays are the ones to look at. ₹599 covers three people without anybody going short; ₹899 covers four and usually leaves something on the table. Ordered item by item the same food costs about the same — the tray saves the argument, not the money.",
+      ),
+
+      h2("The part that decides it for children"),
+      p(
+        "Nineteen waffles, fifteen milkshakes, twelve faloodas, and all of them vegetarian. A child who has eaten badly all evening will finish an Ice-Wich, and a table that ends well is remembered as a table that went well.",
+      ),
+
+      h2("Timing"),
+      p(
+        `Open ${CAFE.hoursShort}, every day. Between seven and nine in the evening is the busiest stretch, so a family of six is better off at half past six or after nine — or ring ${CAFE.phone} ahead and the order starts before you sit down.`,
+      ),
+
+      h2("Or eat at home"),
+      p(
+        `The two family trays are the most ordered things on the delivery list for the obvious reason. Delivery across ${CAFE.deliveryTown} is ₹${ORDERING.deliveryFee} wherever you are in it.`,
+      ),
+      p(`${CAFE.shortAddress}. ${CAFE.phone}.`),
+    ],
+  },
 ];
 
 /** Newest first, which is the order a reader expects. */
