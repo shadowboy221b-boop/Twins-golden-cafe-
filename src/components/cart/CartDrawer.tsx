@@ -1333,7 +1333,7 @@ ${mapLink(pin)}`
             transition={{ type: "spring", stiffness: 320, damping: 22 }}
             data-cursor="cta"
             aria-label={`Open cart: ${count} ${count === 1 ? "item" : "items"}, ${money(total)}`}
-            className="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-orange py-3 pl-4 pr-5 text-ink shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:-translate-y-0.5 md:bottom-8 md:right-8"
+            className="fixed bottom-24 right-5 z-40 flex items-center gap-3 rounded-full bg-orange py-3 pl-4 pr-5 text-ink shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:-translate-y-0.5 md:bottom-8 md:right-8"
           >
             <motion.span
               key={bumps}

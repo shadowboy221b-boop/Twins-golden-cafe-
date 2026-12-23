@@ -71,7 +71,7 @@ export function SiteFooter() {
   });
 
   return (
-    <footer className="grain relative overflow-hidden bg-ink">
+    <footer className="grain relative overflow-hidden bg-ink pb-[calc(3.875rem+env(safe-area-inset-bottom)+1.5rem)] md:pb-0">
       {/* Two floaters, no more: at this size the drifting art reads as smudges
           behind the type rather than as food, and the footer wants to be the
           quietest part of the page. */}

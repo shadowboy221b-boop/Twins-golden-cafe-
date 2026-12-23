@@ -18,6 +18,7 @@ import { CAFE } from "@/data/site";
 import { GA4_READY, META_PIXEL_ID, PIXEL_READY } from "@/data/analytics";
 import { pixelSnippet, trackPageView } from "@/lib/pixel";
 import { gaPageView, gaSnippet } from "@/lib/ga";
+import { OrderBar } from "@/components/OrderBar";
 
 // The cart drawer — dialog, checkout form, payment step — is fetched once the
 // page has settled, or at once if something is already in the cart. None of
@@ -201,6 +202,7 @@ function RootComponent() {
     <CartProvider>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <OrderBar />
       <LazyCart />
       <LazyOfferPopup />
       <MetaPixel />
