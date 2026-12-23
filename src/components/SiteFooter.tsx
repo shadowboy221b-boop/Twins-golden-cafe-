@@ -4,6 +4,7 @@ import { Logo } from "./Logo";
 import { MaskReveal } from "./bits";
 import { FloatingFood } from "./FloatingFood";
 import { ADDRESS_READY, CAFE, CONTACT_DETAILS_READY } from "@/data/site";
+import { lead } from "@/lib/lead";
 import { SocialIcons } from "@/components/SocialIcons";
 import { categories } from "@/data/menu";
 
@@ -182,6 +183,7 @@ export function SiteFooter() {
                 <>
                   <a
                     href={`tel:${CAFE.phone.replace(/\s/g, "")}`}
+                    onClick={() => lead("call", "footer")}
                     className="block text-sm font-semibold text-paper/65 transition-colors hover:text-orange"
                   >
                     {CAFE.phone}
@@ -201,6 +203,7 @@ export function SiteFooter() {
                   href={CAFE.directionsUrl}
                   target="_blank"
                   rel="noreferrer noopener"
+                  onClick={() => lead("directions", "footer")}
                   className="block max-w-xs text-sm leading-relaxed text-paper/55 underline-offset-4 transition-colors hover:text-orange hover:underline"
                 >
                   {CAFE.address}

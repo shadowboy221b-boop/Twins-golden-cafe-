@@ -8,6 +8,7 @@ import { PageHero, RevealCard, Section, SectionHead } from "@/components/page";
 import { MaskReveal } from "@/components/bits";
 import { FloatingFood } from "@/components/FloatingFood";
 import { CAFE } from "@/data/site";
+import { lead } from "@/lib/lead";
 import { categories } from "@/data/menu";
 import { GOOGLE } from "@/data/reviews";
 import { breadcrumbSchema, faqSchema, ld, SITE_URL, pageSchema } from "@/data/seo";
@@ -346,6 +347,7 @@ function ConsultingPage() {
           >
             <a
               href={ENQUIRY}
+              onClick={() => lead("whatsapp", "consulting-hero")}
               target="_blank"
               rel="noreferrer noopener"
               data-cursor="cta"
@@ -355,6 +357,7 @@ function ConsultingPage() {
             </a>
             <a
               href={TEL}
+              onClick={() => lead("call", "consulting-hero")}
               data-cursor="cta"
               className="inline-flex items-center rounded-full border border-paper/25 px-7 py-3.5 text-[0.65rem] font-extrabold uppercase tracking-[0.22em] text-paper transition-colors hover:border-orange hover:text-orange"
             >
@@ -444,6 +447,7 @@ function ConsultingPage() {
           <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
             <a
               href={ENQUIRY}
+              onClick={() => lead("whatsapp", "consulting-foot")}
               target="_blank"
               rel="noreferrer noopener"
               data-cursor="cta"

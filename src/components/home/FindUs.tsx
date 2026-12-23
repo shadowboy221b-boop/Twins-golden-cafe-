@@ -5,6 +5,7 @@ import { categories } from "@/data/menu";
 import { ADDRESS_READY, CAFE, CONTACT_DETAILS_READY } from "@/data/site";
 import { MaskReveal, useLoopInView, useOpenNow, useParallaxAllowed } from "@/components/bits";
 import { FloatingFood } from "@/components/FloatingFood";
+import { lead } from "@/lib/lead";
 import { VegMark } from "@/components/VegMark";
 import shopFront from "@/assets/shop-front.webp";
 import shopFrontSm from "@/assets/shop-front-600.webp";
@@ -131,6 +132,7 @@ export function FindUs() {
                     href={CAFE.directionsUrl}
                     target="_blank"
                     rel="noreferrer noopener"
+                    onClick={() => lead("directions", "home-find-us")}
                     data-cursor="cta"
                     className="group/dir inline-flex items-center gap-2 text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-orange-ink"
                   >
@@ -258,6 +260,7 @@ export function FindUs() {
         >
           <a
             href={TEL}
+            onClick={() => lead("call", "home-find-us")}
             data-cursor="cta"
             className="inline-flex items-center rounded-full bg-ink px-7 py-3.5 text-[0.65rem] font-extrabold uppercase tracking-[0.22em] text-paper transition-transform duration-300 hover:-translate-y-0.5"
           >

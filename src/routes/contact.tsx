@@ -8,6 +8,7 @@ import { Breadcrumbs, RevealCard, Section, SectionHead } from "@/components/page
 import { MaskReveal, useLoopInView, useOpenNow } from "@/components/bits";
 import { SocialIcons } from "@/components/SocialIcons";
 import { ADDRESS_READY, CAFE, CONTACT_DETAILS_READY, SOCIAL } from "@/data/site";
+import { lead } from "@/lib/lead";
 import { breadcrumbSchema, faqSchema, ld, restaurantSchema, pageSchema } from "@/data/seo";
 import heroPhoto from "@/assets/shop-front.webp";
 import heroPhotoSm from "@/assets/shop-front-600.webp";
@@ -283,6 +284,7 @@ function ContactHero() {
               <a
                 style={rise(0.5)}
                 href={TEL}
+                onClick={() => lead("call", "contact-hero-number")}
                 data-cursor="cta"
                 className="rise-in group mt-8 block w-fit font-display text-4xl font-black tabular-nums tracking-[-0.03em] text-paper transition-colors hover:text-orange md:text-6xl"
               >
@@ -293,6 +295,7 @@ function ContactHero() {
               <div style={rise(0.6)} className="rise-in mt-9 flex flex-wrap gap-3">
                 <a
                   href={TEL}
+                  onClick={() => lead("call", "contact-hero-button")}
                   data-cursor="cta"
                   className="inline-flex items-center gap-2.5 rounded-full bg-orange px-6 py-3.5 text-[0.65rem] font-extrabold uppercase tracking-[0.22em] text-ink transition-transform duration-300 hover:-translate-y-0.5"
                 >
@@ -301,6 +304,7 @@ function ContactHero() {
                 </a>
                 <a
                   href={WHATSAPP}
+                  onClick={() => lead("whatsapp", "contact-hero")}
                   target="_blank"
                   rel="noreferrer noopener"
                   data-cursor="cta"
@@ -312,6 +316,7 @@ function ContactHero() {
                 {ADDRESS_READY && (
                   <a
                     href={CAFE.directionsUrl}
+                    onClick={() => lead("directions", "contact-hero")}
                     target="_blank"
                     rel="noreferrer noopener"
                     data-cursor="cta"
@@ -469,6 +474,7 @@ function VisitUs() {
                   </div>
                   <a
                     href={CAFE.directionsUrl}
+                    onClick={() => lead("directions", "contact-map")}
                     target="_blank"
                     rel="noreferrer noopener"
                     data-cursor="cta"
@@ -596,6 +602,7 @@ function HowOrdering() {
                 confirm it in that same chat. Prefer an app?{" "}
                 <a
                   href={CAFE.swiggy}
+                  onClick={() => lead("swiggy", "contact-faq")}
                   target="_blank"
                   rel="noreferrer noopener"
                   className="font-bold text-orange-ink underline-offset-4 hover:underline"
@@ -627,6 +634,7 @@ function HowOrdering() {
                 a big order, call{" "}
                 <a
                   href={TEL}
+                  onClick={() => lead("call", "contact-faq")}
                   className="font-bold text-orange-ink underline-offset-4 hover:underline"
                 >
                   {CAFE.phone}
@@ -864,6 +872,7 @@ function AskCard() {
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href={WHATSAPP}
+              onClick={() => lead("whatsapp", "contact-foot")}
               target="_blank"
               rel="noreferrer noopener"
               data-cursor="cta"
@@ -877,6 +886,7 @@ function AskCard() {
             </a>
             <a
               href={TEL}
+              onClick={() => lead("call", "contact-foot")}
               data-cursor="cta"
               className="inline-flex items-center gap-2.5 rounded-full border border-ink/15 px-6 py-3.5 text-[0.65rem] font-extrabold uppercase tracking-[0.22em] text-ink transition-colors hover:border-orange hover:text-orange-ink"
             >
