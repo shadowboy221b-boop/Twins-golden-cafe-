@@ -604,7 +604,8 @@ function HowOrdering() {
                   href={CAFE.swiggy}
                   onClick={() => lead("swiggy", "contact-faq")}
                   target="_blank"
-                  rel="noreferrer noopener"
+                  // see SocialIcons: Swiggy counts its referrers too
+                  rel="noopener"
                   className="font-bold text-orange-ink underline-offset-4 hover:underline"
                 >
                   Order on Swiggy

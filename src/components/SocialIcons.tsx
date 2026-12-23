@@ -75,7 +75,10 @@ export function SocialIcons({
             <a
               href={s.href}
               target="_blank"
-              rel="noreferrer noopener"
+              // noopener, but not noreferrer: Instagram and Facebook both report
+              // where their visits came from, and the cafe should show up in
+              // that list as its own website rather than as "direct".
+              rel="noopener"
               aria-label={`Twin's Golden Cafe on ${s.label}`}
               title={s.label}
               data-cursor="cta"
