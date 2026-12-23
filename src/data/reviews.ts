@@ -24,8 +24,8 @@ export type Review = {
 
 /** The listing itself: rating and count as Google shows them. */
 export const GOOGLE = {
-  rating: 4.4,
-  count: 42,
+  rating: 4.3,
+  count: 49,
   /** the cafe's place on Google Maps, by its place id */
   url: "https://maps.google.com/?cid=10855196564753764769",
 

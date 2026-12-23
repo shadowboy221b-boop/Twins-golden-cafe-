@@ -141,8 +141,8 @@ export const vegMomos: MenuItem[] = [
 
 export const nonVegMomos: MenuItem[] = [
   { name: "Chicken Tikka Momo", price: 99, altPrice: 109 },
-  { name: "Chicken Peri-Peri Momo", price: 119, altPrice: 109, hot: true },
-  { name: "Chicken Cheese Momo", price: 119, altPrice: 109 },
+  { name: "Chicken Peri-Peri Momo", price: 109, altPrice: 119, hot: true },
+  { name: "Chicken Cheese Momo", price: 109, altPrice: 119 },
   { name: "Chicken BBQ Momo", price: 129, altPrice: 139 },
   { name: "Chicken Schezwan Momo", price: 129, altPrice: 139, hot: true },
   { name: "Chicken Pizza Momo", price: 139, altPrice: 149 },
